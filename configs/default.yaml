@@ -1,0 +1,39 @@
+# Default configuration. Research/education only, not medical advice.
+seed: 13
+
+models:
+  # Licenses verified on the Hugging Face model cards (2026-12-25).
+  generator_small: Qwen/Qwen2.5-0.5B-Instruct   # Apache-2.0 (smoke runs, CPU, PPO policy)
+  generator: Qwen/Qwen2.5-1.5B-Instruct         # Apache-2.0 (full SFT / GRPO / RAG answers)
+  embedding: BAAI/bge-small-en-v1.5             # MIT
+  reranker: BAAI/bge-reranker-base              # MIT
+  nli: cross-encoder/nli-deberta-v3-small       # Apache-2.0 (faithfulness proxy)
+
+synthetic:
+  out_dir: data/synthetic
+  n_per_split: {train: 2000, val: 300, test: 300}
+  smoke_n_per_split: {train: 40, val: 10, test: 10}
+
+data:
+  raw_dir: data/raw            # git-ignored: downloaded abstracts / trials
+  ids_dir: data/ids            # committed: PMID / NCT ID lists
+  pubmed:
+    # Union of topic sub-queries (deduplicated), each restricted to clinical evidence types.
+    base_filter: 'hasabstract AND english[lang] AND ("2010"[dp] : "2026"[dp]) AND (randomized controlled trial[pt] OR clinical trial[pt] OR meta-analysis[pt] OR systematic review[pt] OR review[pt])'
+    topics:
+      - 'EGFR mutation AND (osimertinib OR gefitinib OR erlotinib OR afatinib) AND lung'
+      - 'ALK rearrangement AND (alectinib OR crizotinib OR lorlatinib OR brigatinib) AND lung'
+      - 'KRAS G12C AND (sotorasib OR adagrasib) AND lung'
+      - '(pembrolizumab OR nivolumab OR atezolizumab OR durvalumab) AND non-small cell lung cancer'
+      - 'PD-L1 expression AND immunotherapy AND non-small cell lung cancer'
+      - 'low-dose computed tomography AND lung cancer screening'
+      - '(stereotactic body radiotherapy OR SBRT) AND early stage non-small cell lung cancer'
+      - '(adjuvant OR neoadjuvant) AND resected non-small cell lung cancer'
+      - 'small cell lung cancer AND (chemotherapy OR immunotherapy)'
+      - 'TNM staging AND lung cancer'
+    per_topic: 60
+    max_records: 500
+  trials:
+    condition: non-small cell lung cancer
+    advanced_filter: 'AREA[StudyType]INTERVENTIONAL AND (AREA[Phase]PHASE2 OR AREA[Phase]PHASE3)'
+    max_records: 200

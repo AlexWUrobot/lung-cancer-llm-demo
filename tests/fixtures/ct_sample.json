@@ -1,0 +1,11 @@
+{"_comment": "Hand-written fixture for parser tests. Fictional study, not a real registry record.",
+ "protocolSection": {
+  "identificationModule": {"nctId": "NCT99999999", "briefTitle": "Fictional Drug Y in Stage IV NSCLC"},
+  "descriptionModule": {"briefSummary": "  A fictional\n phase 3 study.  "},
+  "conditionsModule": {"conditions": ["Non-small Cell Lung Cancer"]},
+  "armsInterventionsModule": {"interventions": [{"name": "Drug Y"}, {"name": "Placebo"}]},
+  "designModule": {"phases": ["PHASE3"], "enrollmentInfo": {"count": 600}},
+  "statusModule": {"overallStatus": "COMPLETED", "startDateStruct": {"date": "2020-01"}},
+  "outcomesModule": {"primaryOutcomes": [{"measure": "Progression-free survival"}]},
+  "eligibilityModule": {"eligibilityCriteria": "Inclusion: age >= 18"}
+ }}

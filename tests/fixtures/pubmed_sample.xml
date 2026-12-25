@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- Hand-written fixture for parser tests. Fictional content, not a real article. -->
+<PubmedArticleSet>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID>99999901</PMID>
+      <Article>
+        <Journal><Title>Fictional Journal of Tests</Title><ISOAbbreviation>Fict J Tests</ISOAbbreviation>
+          <JournalIssue><PubDate><Year>2024</Year></PubDate></JournalIssue></Journal>
+        <ArticleTitle>A <i>fictional</i> trial of drug X in NSCLC.</ArticleTitle>
+        <Abstract>
+          <AbstractText Label="BACKGROUND">Drug X is fictional.</AbstractText>
+          <AbstractText Label="RESULTS">Median PFS was 10 months.</AbstractText>
+        </Abstract>
+        <PublicationTypeList><PublicationType>Randomized Controlled Trial</PublicationType></PublicationTypeList>
+      </Article>
+    </MedlineCitation>
+  </PubmedArticle>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID>99999902</PMID>
+      <Article>
+        <Journal><Title>Fictional Journal</Title><JournalIssue><PubDate><MedlineDate>2019 Jan-Feb</MedlineDate></PubDate></JournalIssue></Journal>
+        <ArticleTitle>No abstract here.</ArticleTitle>
+      </Article>
+    </MedlineCitation>
+  </PubmedArticle>
+</PubmedArticleSet>
