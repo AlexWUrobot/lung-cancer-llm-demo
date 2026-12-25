@@ -20,5 +20,5 @@ models/
 wandb/
 # downloaded corpora (only ID lists are committed)
 data/raw/
-data/index/
+data/index*/
 data/synthetic*/

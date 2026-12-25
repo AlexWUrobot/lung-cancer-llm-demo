@@ -1,0 +1,297 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "device": "cuda",
+ "smoke": true,
+ "abstain_threshold": 0.5,
+ "settings": {
+  "gate+llm": {
+   "summary": {
+    "n_answerable": 3,
+    "n_unanswerable": 2,
+    "abstention_accuracy": 1.0,
+    "answer_rate_on_answerable": 1.0,
+    "abstain_rate_on_unanswerable": 1.0,
+    "citation_validity": 1.0,
+    "citation_precision_vs_gold": 1.0,
+    "answers_citing_a_gold_doc": 0.3333,
+    "answers_with_any_citation": 0.3333,
+    "faithfulness_nli": 0.5333,
+    "seconds": 5.3
+   },
+   "rows": [
+    {
+     "question": "What was the overall survival benefit of first-line osimertinib compared with gefitinib or erlotinib in EGFR-mutated advanced NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9994,
+     "answer": "Overall, 393 patients received double-blind study treatment across 96 sites in 13 countries. Median PFS was significantly longer with lazertinib than with gefitinib (20.6 v 9.7 months; hazard ratio [HR], 0.45; 95% CI, 0.34 to 0.58; P < .001). The PFS benefit of lazertinib over gefitinib was consistent across all predefined subgroups. The objective response rate was 76% in both groups (odds ratio, 0.99; 95% CI, 0.62 to 1.59). Median duration of response was 19.4 months (95% CI, 16.6 to 24.9) with lazertinib versus 8.3 months (95% CI, 6.9 to 10.9) with gefitinib.",
+     "citations": [],
+     "context_ids": [
+      "PMID:31751012",
+      "PMID:29151359",
+      "PMID:34281470",
+      "PMID:37379502",
+      "PMID:23384674"
+     ],
+     "gold": [
+      "PMID:29151359",
+      "PMID:31751012"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 0.6
+    },
+    {
+     "question": "Does adding platinum-pemetrexed chemotherapy to gefitinib improve survival in EGFR-mutated NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9979,
+     "answer": "[PMID:31411950] Gefitinib Versus Gefitinib Plus Pemetrexed and Carboplatin Chemotherapy in EGFR-Mutated Lung Cancer. Adds pemetrexed and carboplatin chemotherapy to gefitinib, potentially improving outcomes.",
+     "citations": [
+      "PMID:31411950"
+     ],
+     "context_ids": [
+      "PMID:31411950",
+      "PMID:31682542",
+      "PMID:30061238",
+      "PMID:40454705",
+      "PMID:39134529"
+     ],
+     "gold": [
+      "PMID:31411950",
+      "PMID:31682542",
+      "PMID:35960896"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 1.0
+    },
+    {
+     "question": "How did sotorasib compare with docetaxel in previously treated KRAS G12C-mutated NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9997,
+     "answer": "Sotorasib (960 mg or 240 mg) once daily in patients with previously treated KRAS G12C-mutated advanced NSCLC demonstrated significantly higher objective response rates (ORRs) and overall survival (OS) compared to docetaxel (75 mg/m² once every 3 weeks).",
+     "citations": [],
+     "context_ids": [
+      "PMID:36764316",
+      "PMID:39303400",
+      "PMID:40542959",
+      "PMID:37700573",
+      "PMID:39029295"
+     ],
+     "gold": [
+      "PMID:36764316",
+      "PMID:39303400",
+      "PMID:40774040"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "Does daily low-dose aspirin reduce lung cancer incidence in never-smokers?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "retrieval_gate",
+     "top_score": 0.437,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:41114991",
+      "PMID:28577626",
+      "PMID:33687468",
+      "PMID:21406127",
+      "PMID:41680064"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "Does vitamin D supplementation improve survival after resection of NSCLC?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.6196,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:40562304",
+      "PMID:35671877",
+      "NCT00535275",
+      "PMID:29931587",
+      "PMID:30788233"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    }
+   ]
+  },
+  "llm_only": {
+   "summary": {
+    "n_answerable": 3,
+    "n_unanswerable": 2,
+    "abstention_accuracy": 1.0,
+    "answer_rate_on_answerable": 1.0,
+    "abstain_rate_on_unanswerable": 1.0,
+    "citation_validity": 1.0,
+    "citation_precision_vs_gold": 1.0,
+    "answers_citing_a_gold_doc": 0.3333,
+    "answers_with_any_citation": 0.3333,
+    "faithfulness_nli": 0.5333,
+    "seconds": 5.0
+   },
+   "rows": [
+    {
+     "question": "What was the overall survival benefit of first-line osimertinib compared with gefitinib or erlotinib in EGFR-mutated advanced NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9994,
+     "answer": "Overall, 393 patients received double-blind study treatment across 96 sites in 13 countries. Median PFS was significantly longer with lazertinib than with gefitinib (20.6 v 9.7 months; hazard ratio [HR], 0.45; 95% CI, 0.34 to 0.58; P < .001). The PFS benefit of lazertinib over gefitinib was consistent across all predefined subgroups. The objective response rate was 76% in both groups (odds ratio, 0.99; 95% CI, 0.62 to 1.59). Median duration of response was 19.4 months (95% CI, 16.6 to 24.9) with lazertinib versus 8.3 months (95% CI, 6.9 to 10.9) with gefitinib.",
+     "citations": [],
+     "context_ids": [
+      "PMID:31751012",
+      "PMID:29151359",
+      "PMID:34281470",
+      "PMID:37379502",
+      "PMID:23384674"
+     ],
+     "gold": [
+      "PMID:29151359",
+      "PMID:31751012"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 0.6
+    },
+    {
+     "question": "Does adding platinum-pemetrexed chemotherapy to gefitinib improve survival in EGFR-mutated NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9979,
+     "answer": "[PMID:31411950] Gefitinib Versus Gefitinib Plus Pemetrexed and Carboplatin Chemotherapy in EGFR-Mutated Lung Cancer. Adds pemetrexed and carboplatin chemotherapy to gefitinib, potentially improving outcomes.",
+     "citations": [
+      "PMID:31411950"
+     ],
+     "context_ids": [
+      "PMID:31411950",
+      "PMID:31682542",
+      "PMID:30061238",
+      "PMID:40454705",
+      "PMID:39134529"
+     ],
+     "gold": [
+      "PMID:31411950",
+      "PMID:31682542",
+      "PMID:35960896"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 1.0
+    },
+    {
+     "question": "How did sotorasib compare with docetaxel in previously treated KRAS G12C-mutated NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9997,
+     "answer": "Sotorasib (960 mg or 240 mg) once daily in patients with previously treated KRAS G12C-mutated advanced NSCLC demonstrated significantly higher objective response rates (ORRs) and overall survival (OS) compared to docetaxel (75 mg/m² once every 3 weeks).",
+     "citations": [],
+     "context_ids": [
+      "PMID:36764316",
+      "PMID:39303400",
+      "PMID:40542959",
+      "PMID:37700573",
+      "PMID:39029295"
+     ],
+     "gold": [
+      "PMID:36764316",
+      "PMID:39303400",
+      "PMID:40774040"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "Does daily low-dose aspirin reduce lung cancer incidence in never-smokers?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.437,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:41114991",
+      "PMID:28577626",
+      "PMID:33687468",
+      "PMID:21406127",
+      "PMID:41680064"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "Does vitamin D supplementation improve survival after resection of NSCLC?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.6196,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:40562304",
+      "PMID:35671877",
+      "NCT00535275",
+      "PMID:29931587",
+      "PMID:30788233"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    }
+   ]
+  }
+ },
+ "gate_only_sweep": {
+  "0.1": 0.6,
+  "0.3": 0.6,
+  "0.5": 0.8,
+  "0.7": 1.0,
+  "0.9": 1.0,
+  "0.95": 1.0,
+  "0.99": 1.0
+ }
+}

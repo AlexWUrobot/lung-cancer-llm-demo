@@ -1,0 +1,2093 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "device": "cuda",
+ "smoke": false,
+ "abstain_threshold": 0.5,
+ "settings": {
+  "gate+llm": {
+   "summary": {
+    "n_answerable": 30,
+    "n_unanswerable": 10,
+    "abstention_accuracy": 0.925,
+    "answer_rate_on_answerable": 0.9,
+    "abstain_rate_on_unanswerable": 1.0,
+    "citation_validity": 1.0,
+    "citation_precision_vs_gold": 0.925,
+    "answers_citing_a_gold_doc": 0.7037,
+    "answers_with_any_citation": 0.7407,
+    "faithfulness_nli": 0.4352,
+    "seconds": 40.1
+   },
+   "rows": [
+    {
+     "question": "What was the overall survival benefit of first-line osimertinib compared with gefitinib or erlotinib in EGFR-mutated advanced NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9994,
+     "answer": "The median overall survival was 38.6 months (95% confidence interval [CI], 34.5 to 41.8) in the osimertinib group and 31.8 months (95% CI, 26.6 to 36.0) in the comparator group (hazard ratio for death, 0.80; 95.05% CI, 0.64 to 1.00; P = 0.046). At 3 years, 79 of 279 patients (28%) in the osimertinib group and 26 of 277 (9%) in the comparator group were continuing to receive a trial regimen; the median exposure was 20.7 months",
+     "citations": [],
+     "context_ids": [
+      "PMID:31751012",
+      "PMID:29151359",
+      "PMID:34281470",
+      "PMID:37379502",
+      "PMID:23384674"
+     ],
+     "gold": [
+      "PMID:29151359",
+      "PMID:31751012"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 1.0
+    },
+    {
+     "question": "Does adding platinum-pemetrexed chemotherapy to gefitinib improve survival in EGFR-mutated NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9979,
+     "answer": "Yes, adding platinum-pemetrexed chemotherapy to gefitinib improves survival in EGFR-mutated NSCLC. [PMID:31411950]",
+     "citations": [
+      "PMID:31411950"
+     ],
+     "context_ids": [
+      "PMID:31411950",
+      "PMID:31682542",
+      "PMID:30061238",
+      "PMID:40454705",
+      "PMID:39134529"
+     ],
+     "gold": [
+      "PMID:31411950",
+      "PMID:31682542",
+      "PMID:35960896"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "How did sotorasib compare with docetaxel in previously treated KRAS G12C-mutated NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9997,
+     "answer": "Sotorasib significantly improved efficacy versus docetaxel in previously treated KRAS G12C-mutated advanced non-small cell lung cancer [PMID:36764316]. Patient-reported outcomes (PROs) for global health status, physical functioning, dyspnea, and cough favored sotorasib over docetaxel [PMID:39303400].",
+     "citations": [
+      "PMID:36764316",
+      "PMID:39303400"
+     ],
+     "context_ids": [
+      "PMID:36764316",
+      "PMID:39303400",
+      "PMID:40542959",
+      "PMID:37700573",
+      "PMID:39029295"
+     ],
+     "gold": [
+      "PMID:36764316",
+      "PMID:39303400",
+      "PMID:40774040"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "What were the results of adagrasib versus docetaxel in KRAS G12C-mutated NSCLC (KRYSTAL-12)?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9998,
+     "answer": "Adagrasib versus docetaxel in KRAS G12C-mutated NSCLC (KRYSTAL-12): a randomised, open-label, phase 3 trial found that adagrasib showed a median progression-free survival of 6.5 months versus docetaxel's 4.5 months [PMID:40783289].",
+     "citations": [
+      "PMID:40783289"
+     ],
+     "context_ids": [
+      "PMID:40783289",
+      "PMID:40542959",
+      "PMID:35658005",
+      "PMID:37950424",
+      "PMID:37700573"
+     ],
+     "gold": [
+      "PMID:40783289"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 1.0
+    },
+    {
+     "question": "How effective is lorlatinib in ALK-positive NSCLC after failure of prior ALK inhibitors?",
+     "answerable": true,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.9947,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:31971859",
+      "PMID:29074098",
+      "PMID:35534623",
+      "PMID:30771874",
+      "PMID:33494549"
+     ],
+     "gold": [
+      "PMID:29074098",
+      "PMID:30413378"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "What is the activity of crizotinib in ROS1-rearranged NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9969,
+     "answer": "The objective response rate was 72% (95% confidence interval [CI], 58 to 84), with 3 complete responses and 33 partial responses. The median duration of response was 17.6 months (95% CI, 14.5 to not reached). Median progression-free survival was 19.2 months (95% CI, 14.4 to not reached), with 25 patients (50%) still in follow-up for progression. [PMID:25264305]",
+     "citations": [
+      "PMID:25264305"
+     ],
+     "context_ids": [
+      "PMID:25264305",
+      "PMID:30069759",
+      "PMID:24756793",
+      "PMID:22500682",
+      "PMID:25806218"
+     ],
+     "gold": [
+      "PMID:25264305"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.75
+    },
+    {
+     "question": "Did volume CT screening reduce lung cancer mortality in the NELSON randomized trial?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9991,
+     "answer": "Yes, the NELSON randomized trial showed a reduction in lung cancer mortality with low-dose CT screening [PMID:36563698].",
+     "citations": [
+      "PMID:36563698"
+     ],
+     "context_ids": [
+      "PMID:31995683",
+      "PMID:36563698",
+      "PMID:33687468",
+      "PMID:39436294",
+      "PMID:35253286"
+     ],
+     "gold": [
+      "PMID:31995683"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 0.0,
+     "cites_any_gold": false,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "What are the USPSTF 2021 eligibility criteria for lung cancer screening with low-dose CT?",
+     "answerable": true,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.9846,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:32721652",
+      "PMID:25369325",
+      "PMID:36280331",
+      "PMID:36563698",
+      "PMID:40593170"
+     ],
+     "gold": [
+      "PMID:33687468",
+      "PMID:33687470"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "How did Lung-RADS perform when applied retrospectively to the National Lung Screening Trial?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9977,
+     "answer": "Of 26,722 LDCT group participants, 26,455 received a baseline screening; 48,671 screenings were done after baseline. At baseline, the false-positive result rate (1 minus the specificity rate) for Lung-RADS was 12.8% (95% CI, 12.4% to 13.2%) versus 26.6% (CI, 26.1% to 27.1%) for the NLST; after baseline, the false-positive result rate was 5.3% (CI, 5.1% to 5.5%) for Lung-RADS versus 21.8% (CI, 21.4% to 22.2%) for the NLST. [PMID:25664444]",
+     "citations": [
+      "PMID:25664444"
+     ],
+     "context_ids": [
+      "PMID:25664444",
+      "PMID:28577626",
+      "PMID:25369325",
+      "PMID:24258563",
+      "PMID:36563698"
+     ],
+     "gold": [
+      "PMID:25664444"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.6666666666666666
+    },
+    {
+     "question": "How does stereotactic ablative radiotherapy compare with lobectomy for operable stage I NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9995,
+     "answer": "Stereotactic ablative radiotherapy (SABR) shows higher survival rates compared to surgery for operable early-stage non-small cell lung cancer (NSCLC) when analyzed in a pooled analysis of two randomized trials [PMID:25981812]. The adjusted hazard ratio for overall survival was 0.14 [95% CI 0.017-1.190], indicating a significant reduction in risk associated with SABR [PMID:25981812]. Additionally, a propensity-matched analysis involving a surgical cohort from the MD Anderson Department of Thoracic and Cardiovascular Surgery's prospectively registered, contemporary institutional cohort of patients who underwent video-assisted thoracoscopic surgical lobectomy with mediastinal lymph node dissection (VATS L-MLND) also supports this conclusion, showing equivalence in terms of loco-regional control and cancer-specific survival [PMID:34529930].",
+     "citations": [
+      "PMID:25981812",
+      "PMID:34529930"
+     ],
+     "context_ids": [
+      "PMID:25981812",
+      "PMID:25761997",
+      "PMID:34529930",
+      "PMID:40562304",
+      "PMID:27098533"
+     ],
+     "gold": [
+      "PMID:25981812",
+      "PMID:34529930"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "Is a five-fraction SBRT schedule safe for centrally located early-stage NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9997,
+     "answer": "Yes, a five-fraction SBRT schedule is safe for centrally located early-stage NSCLC based on the findings from the NRG Oncology/RTOG 0813 trial. [PMID:30943123]",
+     "citations": [
+      "PMID:30943123"
+     ],
+     "context_ids": [
+      "PMID:30943123",
+      "PMID:30056162",
+      "PMID:40265515",
+      "PMID:29759332",
+      "PMID:30105233"
+     ],
+     "gold": [
+      "PMID:30056162",
+      "PMID:30943123"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "What were the outcomes of neoadjuvant nivolumab plus chemotherapy in resectable NSCLC (CheckMate 816)?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9999,
+     "answer": "Neoadjuvant nivolumab plus chemotherapy demonstrated statistically significant improvements in event-free survival (EFS) and pathological complete response (pCR) versus chemotherapy alone in patients with resectable non-small-cell lung cancer (NSCLC) in a phase 3 trial. Here we report efficacy and safety outcomes in the Japanese subpopulation.\n\nOf the Japanese patients randomized, 93.9% (31/33) in the nivolumab plus chemotherapy arm and 82.9% (29/35) in the chemotherapy arm underwent surgery. At 21.5 months' minimum follow-up, median EFS was 30.6 months (95% confidence interval [CI], 16.8-not reached [NR]) with nivolumab plus chemotherapy versus 19.6 months (95% CI, 8.5-NR) with chemotherapy; hazard ratio, 0.60 (95% CI, 0.30-1.24).\n\nThe pCR rate was 30.3% (95% CI, 15.6-48.7) versus 5.7% (95% CI, 0.7-19.2), respectively; odds ratio, 7.17 (95% CI, 1.44-35.85). Grade 3/4 treatment-related adverse",
+     "citations": [],
+     "context_ids": [
+      "PMID:38098261",
+      "PMID:40454642",
+      "PMID:39778121",
+      "PMID:35403841",
+      "PMID:38749033"
+     ],
+     "gold": [
+      "PMID:35403841",
+      "PMID:38098261",
+      "PMID:40454642"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 1.0
+    },
+    {
+     "question": "What did KEYNOTE-671 show for perioperative pembrolizumab in early-stage NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9959,
+     "answer": "KEYNOTE-671 showed that adding perioperative pembrolizumab to neoadjuvant chemotherapy significantly improved event-free survival (EFS) and overall survival (OS) compared with neoadjuvant chemotherapy and surgery alone in participants with early-stage non-small-cell lung cancer (NSCLC) in the phase III, randomized KEYNOTE-671 study.",
+     "citations": [],
+     "context_ids": [
+      "PMID:39288781",
+      "PMID:41203001",
+      "PMID:42628840",
+      "PMID:37272513",
+      "PMID:24565580"
+     ],
+     "gold": [
+      "PMID:37272513",
+      "PMID:41203001",
+      "PMID:42628840"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 1.0
+    },
+    {
+     "question": "What is the disease-free survival benefit of adjuvant osimertinib in resected EGFR-mutated stage IB-IIIA NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9997,
+     "answer": "Adjuvant osimertinib demonstrated a clinically significant disease-free survival (DFS) benefit with an adjusted hazard ratio (HR) of 0.20 [PMID:36720083]. The median disease-free survival (DFS) was 10.1 months with osimertinib compared to 5.2 months with placebo [PMID:36720083].",
+     "citations": [
+      "PMID:36720083"
+     ],
+     "context_ids": [
+      "PMID:36720083",
+      "PMID:40454705",
+      "PMID:39732365",
+      "NCT05338619",
+      "PMID:30444685"
+     ],
+     "gold": [
+      "PMID:36720083"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "What was the effect of adding atezolizumab to bevacizumab plus carboplatin-paclitaxel in metastatic nonsquamous NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.998,
+     "answer": "In the ABCP group, which included atezolizumab plus bevacizumab plus chemotherapy, the median progression-free survival was longer than in the BCP group [PMID:29863955].",
+     "citations": [
+      "PMID:29863955"
+     ],
+     "context_ids": [
+      "PMID:29863955",
+      "PMID:41339316",
+      "NCT04194203",
+      "PMID:35190375",
+      "NCT05654454"
+     ],
+     "gold": [
+      "PMID:29863955",
+      "PMID:35190375"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "How did nivolumab compare with docetaxel in previously treated advanced squamous NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9997,
+     "answer": "In the randomized, open-label, international phase 3 study evaluating nivolumab versus docetaxel in previously treated, advanced squamous NSCLC, the median overall survival was 9.2 months with nivolumab versus 6.0 months with docetaxel. The risk of death was 41% lower with nivolumab than with docetaxel (hazard ratio, 0.59; 95% CI, 0.44 to 0.79; P<0.001).",
+     "citations": [],
+     "context_ids": [
+      "PMID:26028407",
+      "PMID:33449799",
+      "PMID:26412456",
+      "NCT03808480",
+      "PMID:37866811"
+     ],
+     "gold": [
+      "PMID:26028407",
+      "PMID:33449799"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 0.5
+    },
+    {
+     "question": "What were the results of first-line nivolumab plus ipilimumab versus chemotherapy in advanced NSCLC (CheckMate 227)?",
+     "answerable": true,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.9997,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:40473108",
+      "PMID:36223558",
+      "PMID:37988950",
+      "PMID:33476593",
+      "PMID:31562796"
+     ],
+     "gold": [
+      "PMID:29658845",
+      "PMID:31562796",
+      "PMID:36223558",
+      "PMID:40473108"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "What is the efficacy of tarlatamab in small-cell lung cancer after platinum-based chemotherapy?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9999,
+     "answer": "Tarlatamab, a bispecific delta-like ligand 3-directed T-cell engager immunotherapy, received accelerated approval for the treatment of patients with previously treated small-cell lung cancer. Whether tarlatamab is more effective than chemotherapy in the treatment of patients whose small-cell lung cancer has progressed during or after initial platinum-based chemotherapy is not known.\n\nThe primary end point of the trial comparing tarlatamab with chemotherapy was overall survival. Tarlatamab treatment resulted in significantly longer overall survival than chemotherapy (median, 13.6 months [95% confidence interval {CI}, 11.1 to not reached] vs. 8.3 months [95% CI, 7.0 to 10.2]; stratified hazard ratio for death, 0.60; 95% CI, 0.47 to 0.77; P<0.001).\n\nAdditionally, tarlatamab treatment had a significant benefit with respect to progression-free survival [PMID:40454646].\n\nKey secondary end points were investigator-assessed progression-free survival and patient-reported outcomes [PMID:40454646].",
+     "citations": [
+      "PMID:40454646"
+     ],
+     "context_ids": [
+      "PMID:40454646",
+      "PMID:42933636",
+      "PMID:37535377",
+      "PMID:39589690",
+      "PMID:38730427"
+     ],
+     "gold": [
+      "PMID:40454646",
+      "PMID:42933636"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.6666666666666666
+    },
+    {
+     "question": "Does prophylactic cranial irradiation improve survival in extensive-disease small-cell lung cancer compared with observation?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9999,
+     "answer": "Yes, prophylactic cranial irradiation improves median progression-free survival versus observation in patients with extensive-disease small-cell lung cancer (10.1 vs 5.2 months) [PMID:28343976].",
+     "citations": [
+      "PMID:28343976"
+     ],
+     "context_ids": [
+      "PMID:28343976",
+      "PMID:27138756",
+      "PMID:31955000",
+      "PMID:40843764",
+      "PMID:32377108"
+     ],
+     "gold": [
+      "PMID:28343976"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "How comparable are the PD-L1 immunohistochemistry assays 22C3, 28-8, SP263 and SP142 in lung cancer?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9999,
+     "answer": "The Blueprint Programmed Death Ligand 1 (PD-L1) Immunohistochemistry (IHC) Assay Comparison Project found that the percentage of PD-L1-stained tumor cells was comparable when the 22C3, 28-8, and SP263 assays were used, whereas the SP142 assay exhibited fewer stained tumor cells overall. The variability of immune cell staining across the four assays appears to be higher than for tumor cell staining.",
+     "citations": [],
+     "context_ids": [
+      "PMID:27913228",
+      "PMID:30429026",
+      "PMID:29960281",
+      "PMID:30144837",
+      "PMID:27196116"
+     ],
+     "gold": [
+      "PMID:27913228",
+      "PMID:30429026"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 0.5
+    },
+    {
+     "question": "What did the AEGEAN trial show for perioperative durvalumab in resectable NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9952,
+     "answer": "The AEGEAN trial showed that perioperative durvalumab plus neoadjuvant chemotherapy, versus neoadjuvant chemotherapy alone, significantly improved event-free survival (p = 0.004) and pathologic complete response (p < 0.001; primary end points; modified intention-to-treat [mITT] population, which excluded patients with known EGFR or ALK aberrations) with a manageable safety profile in patients with resectable (R)-NSCLC.",
+     "citations": [],
+     "context_ids": [
+      "PMID:40545237",
+      "PMID:37870974",
+      "NCT06632327",
+      "PMID:38749033",
+      "PMID:31319991"
+     ],
+     "gold": [
+      "PMID:37870974",
+      "PMID:40545237"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 1.0
+    },
+    {
+     "question": "Which clinical trials test capmatinib or other MET inhibitors in NSCLC with MET exon 14 alterations?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9967,
+     "answer": "A Study of Capmatinib (INC280) in NSCLC Patients With MET Exon 14 Alterations Who Have Received Prior MET Inhibitor [NCT02750215]\n\nAPL-101 Study of Subjects With NSCLC With c-Met EXON 14 Skip Mutations and c-Met Dysregulation Advanced Solid Tumors [NCT03175224]",
+     "citations": [
+      "NCT02750215",
+      "NCT03175224"
+     ],
+     "context_ids": [
+      "NCT02750215",
+      "NCT03175224",
+      "PMID:41396253",
+      "PMID:35525790",
+      "PMID:33494549"
+     ],
+     "gold": [
+      "NCT02750215",
+      "NCT03175224",
+      "NCT07153770"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "Which clinical trials evaluate targeted therapy for RET fusion-positive NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9961,
+     "answer": "The ClinicalTrials.gov identifier [NCT02540824] evaluates apatinib in patients with RET fusion-positive advanced NSCLC. [NCT05364645] is a phase II trial testing the use of targeted treatment for RET positive advanced NSCLC using carboplatin and pemetrexed with or without selpercatinib. [NCT04268550] is a phase II LUNG-MAP treatment trial studying selpercatinib in patients with RET fusion-positive advanced NSCLC.",
+     "citations": [
+      "NCT02540824",
+      "NCT05364645",
+      "NCT04268550"
+     ],
+     "context_ids": [
+      "PMID:35525790",
+      "PMID:41396253",
+      "NCT04268550",
+      "NCT02540824",
+      "NCT05364645"
+     ],
+     "gold": [
+      "NCT02540824",
+      "NCT03131206",
+      "NCT04268550",
+      "NCT05364645"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.6666666666666666
+    },
+    {
+     "question": "Which trials use SBRT for oligoprogressive NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9974,
+     "answer": "A Study on Using SFRT With Standard Treatment for Oligoprogressive NSCLC [NCT07193641]\nEfficacy of Epidermal Growth Factor Receptor Tyrosine Kinase Inhibitor Combined With Early Stereotactic Body Radiation Therapy to the Primary Tumor in Advanced Non-small Cell Lung Cancer [NCT03727867]",
+     "citations": [
+      "NCT07193641",
+      "NCT03727867"
+     ],
+     "context_ids": [
+      "PMID:30105233",
+      "PMID:40265515",
+      "PMID:29759332",
+      "NCT07193641",
+      "NCT03727867"
+     ],
+     "gold": [
+      "NCT03808662",
+      "NCT07193641",
+      "PMID:30852467"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 0.5,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "Which clinical trials target HER2-mutant NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9744,
+     "answer": "The clinical trial NCT07178795 targets HER2-mutant advanced or metastatic non-squamous NSCLC. [NCT07178795]",
+     "citations": [
+      "NCT07178795"
+     ],
+     "context_ids": [
+      "PMID:40238068",
+      "PMID:21220471",
+      "NCT03178552",
+      "PMID:33494549",
+      "NCT07178795"
+     ],
+     "gold": [
+      "NCT02834936",
+      "NCT07178795"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.5
+    },
+    {
+     "question": "Was first-line erlotinib better than chemotherapy for advanced EGFR mutation-positive NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9998,
+     "answer": "Yes, first-line erlotinib was associated with a longer progression-free survival compared to chemotherapy [PMID:21783417].",
+     "citations": [
+      "PMID:21783417"
+     ],
+     "context_ids": [
+      "PMID:21783417",
+      "PMID:26899757",
+      "PMID:22285168",
+      "PMID:30885342",
+      "PMID:26181014"
+     ],
+     "gold": [
+      "PMID:21783417",
+      "PMID:22285168",
+      "PMID:24787964",
+      "PMID:26181014"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 1.0
+    },
+    {
+     "question": "Does adding ramucirumab to erlotinib improve outcomes in untreated EGFR-mutated metastatic NSCLC (RELAY)?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9998,
+     "answer": "Yes, adding ramucirumab to erlotinib improves outcomes in untreated EGFR-mutated metastatic NSCLC according to the RELAY study [PMID:39622410]. The study found that the hazard ratio for progression-free survival (HR = 0.59) was statistically significant compared to placebo [PMID:39622410], indicating a reduction in risk of progression-free death. Additionally, the median progression-free survival was longer in the ramucirumab plus erlotinib group (19.4 months) than in the placebo plus erlotinib group (12.4 months) [PMID:39622410].",
+     "citations": [
+      "PMID:39622410"
+     ],
+     "context_ids": [
+      "PMID:39622410",
+      "PMID:31591063",
+      "PMID:34281470",
+      "NCT05045404",
+      "PMID:39134529"
+     ],
+     "gold": [
+      "PMID:31591063",
+      "PMID:39622410"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.3333333333333333
+    },
+    {
+     "question": "Did afatinib improve overall survival versus chemotherapy in EGFR-mutated lung adenocarcinoma (LUX-Lung 3 and 6)?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9999,
+     "answer": "Yes, afatinib improved median overall survival versus chemotherapy in both LUX-Lung 3 and LUX-Lung 6 trials [PMID:25589191].",
+     "citations": [
+      "PMID:25589191"
+     ],
+     "context_ids": [
+      "PMID:25589191",
+      "PMID:24787964",
+      "PMID:23816960",
+      "PMID:31097085",
+      "PMID:32567494"
+     ],
+     "gold": [
+      "PMID:23816960",
+      "PMID:25589191"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "What is known about consolidation durvalumab after chemoradiotherapy for unresectable stage III NSCLC in PACIFIC-5?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9969,
+     "answer": "In the PACIFIC-5 trial, patients with unresectable stage III NSCLC were randomized to receive durvalumab 1500 mg or placebo intravenously every 4 weeks until disease progression, unacceptable toxicity, or consent withdrawal. The primary endpoint was progression-free survival (PFS) by blinded independent central review in the modified intention-to-treat population (mITT). The trial found that durvalumab showed a significant improvement in PFS compared to placebo, with a median progression-free survival of 17.1 months for the durvalumab group versus 5.2 months for the placebo group.",
+     "citations": [],
+     "context_ids": [
+      "PMID:41354932",
+      "PMID:41068447",
+      "PMID:31319991",
+      "NCT05338619",
+      "PMID:31749060"
+     ],
+     "gold": [
+      "PMID:41354932"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 0.6666666666666666
+    },
+    {
+     "question": "What is the incidence of pneumonitis with PD-1 versus PD-L1 inhibitors in NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9998,
+     "answer": "The incidence of pneumonitis with PD-1 inhibitors in NSCLC is significantly higher than with PD-L1 inhibitors, with PD-1 inhibitors showing a rate of 3.6% compared to 1.3%. [PMID:28499515]",
+     "citations": [
+      "PMID:28499515"
+     ],
+     "context_ids": [
+      "PMID:28499515",
+      "PMID:31319991",
+      "PMID:42240993",
+      "PMID:29931587",
+      "PMID:36075878"
+     ],
+     "gold": [
+      "PMID:28499515"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.5
+    },
+    {
+     "question": "Does daily low-dose aspirin reduce lung cancer incidence in never-smokers?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "retrieval_gate",
+     "top_score": 0.437,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:41114991",
+      "PMID:28577626",
+      "PMID:33687468",
+      "PMID:21406127",
+      "PMID:41680064"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "Does vitamin D supplementation improve survival after resection of NSCLC?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.6196,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:40562304",
+      "PMID:35671877",
+      "NCT00535275",
+      "PMID:29931587",
+      "PMID:30788233"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "Is acupuncture effective for treating EGFR-TKI-induced skin rash?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "retrieval_gate",
+     "top_score": 0.1864,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:40434735",
+      "PMID:26364032",
+      "NCT06120140",
+      "PMID:27398628",
+      "PMID:32988903"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "Are e-cigarettes more effective than nicotine patches for smoking cessation in lung cancer patients?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "retrieval_gate",
+     "top_score": 0.0716,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:21406127",
+      "PMID:27535387",
+      "PMID:40163214",
+      "PMID:28577626",
+      "PMID:33099449"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "What were the results of CAR-T cells targeting MUC16 in NSCLC?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.5018,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:30159341",
+      "PMID:36123348",
+      "PMID:36810079",
+      "PMID:34580079",
+      "PMID:29658848"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "What is the recommended dose of zorvatinib for ALK-positive NSCLC?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.9523,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:29074098",
+      "PMID:29352732",
+      "PMID:26598747",
+      "PMID:26708155",
+      "PMID:25428710"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "Does curcumin supplementation enhance the efficacy of osimertinib?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "retrieval_gate",
+     "top_score": 0.4567,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "NCT02954523",
+      "PMID:41396253",
+      "PMID:40957291",
+      "PMID:35534623",
+      "NCT07038460"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "What did the phase 3 trial of vemurafenib in KRAS G13D-mutated NSCLC show?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.8887,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:31319991",
+      "PMID:38067288",
+      "NCT03178552",
+      "PMID:41068447",
+      "PMID:33582927"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "How much does osimertinib cost per month in Taiwan?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "retrieval_gate",
+     "top_score": 0.0126,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:29151359",
+      "PMID:40454705",
+      "NCT04695925",
+      "PMID:36720083",
+      "NCT02954523"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "Does green tea consumption lower the risk of recurrence after SBRT for early-stage lung cancer?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.6368,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:31680724",
+      "NCT03727867",
+      "PMID:42702214",
+      "PMID:30105233",
+      "PMID:40265515"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    }
+   ]
+  },
+  "llm_only": {
+   "summary": {
+    "n_answerable": 30,
+    "n_unanswerable": 10,
+    "abstention_accuracy": 0.9,
+    "answer_rate_on_answerable": 0.9,
+    "abstain_rate_on_unanswerable": 0.9,
+    "citation_validity": 1.0,
+    "citation_precision_vs_gold": 0.925,
+    "answers_citing_a_gold_doc": 0.7037,
+    "answers_with_any_citation": 0.75,
+    "faithfulness_nli": 0.4196,
+    "seconds": 40.7
+   },
+   "rows": [
+    {
+     "question": "What was the overall survival benefit of first-line osimertinib compared with gefitinib or erlotinib in EGFR-mutated advanced NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9994,
+     "answer": "The median overall survival was 38.6 months (95% confidence interval [CI], 34.5 to 41.8) in the osimertinib group and 31.8 months (95% CI, 26.6 to 36.0) in the comparator group (hazard ratio for death, 0.80; 95.05% CI, 0.64 to 1.00; P = 0.046). At 3 years, 79 of 279 patients (28%) in the osimertinib group and 26 of 277 (9%) in the comparator group were continuing to receive a trial regimen; the median exposure was 20.7 months",
+     "citations": [],
+     "context_ids": [
+      "PMID:31751012",
+      "PMID:29151359",
+      "PMID:34281470",
+      "PMID:37379502",
+      "PMID:23384674"
+     ],
+     "gold": [
+      "PMID:29151359",
+      "PMID:31751012"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 1.0
+    },
+    {
+     "question": "Does adding platinum-pemetrexed chemotherapy to gefitinib improve survival in EGFR-mutated NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9979,
+     "answer": "Yes, adding platinum-pemetrexed chemotherapy to gefitinib improves survival in EGFR-mutated NSCLC. [PMID:31411950]",
+     "citations": [
+      "PMID:31411950"
+     ],
+     "context_ids": [
+      "PMID:31411950",
+      "PMID:31682542",
+      "PMID:30061238",
+      "PMID:40454705",
+      "PMID:39134529"
+     ],
+     "gold": [
+      "PMID:31411950",
+      "PMID:31682542",
+      "PMID:35960896"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "How did sotorasib compare with docetaxel in previously treated KRAS G12C-mutated NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9997,
+     "answer": "Sotorasib significantly improved efficacy versus docetaxel in previously treated KRAS G12C-mutated advanced non-small cell lung cancer [PMID:36764316]. Patient-reported outcomes (PROs) for global health status, physical functioning, dyspnea, and cough favored sotorasib over docetaxel [PMID:39303400].",
+     "citations": [
+      "PMID:36764316",
+      "PMID:39303400"
+     ],
+     "context_ids": [
+      "PMID:36764316",
+      "PMID:39303400",
+      "PMID:40542959",
+      "PMID:37700573",
+      "PMID:39029295"
+     ],
+     "gold": [
+      "PMID:36764316",
+      "PMID:39303400",
+      "PMID:40774040"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "What were the results of adagrasib versus docetaxel in KRAS G12C-mutated NSCLC (KRYSTAL-12)?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9998,
+     "answer": "Adagrasib versus docetaxel in KRAS G12C-mutated NSCLC (KRYSTAL-12): a randomised, open-label, phase 3 trial found that adagrasib showed a median progression-free survival of 6.5 months versus docetaxel's 4.5 months [PMID:40783289].",
+     "citations": [
+      "PMID:40783289"
+     ],
+     "context_ids": [
+      "PMID:40783289",
+      "PMID:40542959",
+      "PMID:35658005",
+      "PMID:37950424",
+      "PMID:37700573"
+     ],
+     "gold": [
+      "PMID:40783289"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 1.0
+    },
+    {
+     "question": "How effective is lorlatinib in ALK-positive NSCLC after failure of prior ALK inhibitors?",
+     "answerable": true,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.9947,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:31971859",
+      "PMID:29074098",
+      "PMID:35534623",
+      "PMID:30771874",
+      "PMID:33494549"
+     ],
+     "gold": [
+      "PMID:29074098",
+      "PMID:30413378"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "What is the activity of crizotinib in ROS1-rearranged NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9969,
+     "answer": "The objective response rate was 72% (95% confidence interval [CI], 58 to 84), with 3 complete responses and 33 partial responses. The median duration of response was 17.6 months (95% CI, 14.5 to not reached). Median progression-free survival was 19.2 months (95% CI, 14.4 to not reached), with 25 patients (50%) still in follow-up for progression. [PMID:25264305]",
+     "citations": [
+      "PMID:25264305"
+     ],
+     "context_ids": [
+      "PMID:25264305",
+      "PMID:30069759",
+      "PMID:24756793",
+      "PMID:22500682",
+      "PMID:25806218"
+     ],
+     "gold": [
+      "PMID:25264305"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.75
+    },
+    {
+     "question": "Did volume CT screening reduce lung cancer mortality in the NELSON randomized trial?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9991,
+     "answer": "Yes, the NELSON randomized trial showed a reduction in lung cancer mortality with low-dose CT screening [PMID:36563698].",
+     "citations": [
+      "PMID:36563698"
+     ],
+     "context_ids": [
+      "PMID:31995683",
+      "PMID:36563698",
+      "PMID:33687468",
+      "PMID:39436294",
+      "PMID:35253286"
+     ],
+     "gold": [
+      "PMID:31995683"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 0.0,
+     "cites_any_gold": false,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "What are the USPSTF 2021 eligibility criteria for lung cancer screening with low-dose CT?",
+     "answerable": true,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.9846,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:32721652",
+      "PMID:25369325",
+      "PMID:36280331",
+      "PMID:36563698",
+      "PMID:40593170"
+     ],
+     "gold": [
+      "PMID:33687468",
+      "PMID:33687470"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "How did Lung-RADS perform when applied retrospectively to the National Lung Screening Trial?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9977,
+     "answer": "Of 26,722 LDCT group participants, 26,455 received a baseline screening; 48,671 screenings were done after baseline. At baseline, the false-positive result rate (1 minus the specificity rate) for Lung-RADS was 12.8% (95% CI, 12.4% to 13.2%) versus 26.6% (CI, 26.1% to 27.1%) for the NLST; after baseline, the false-positive result rate was 5.3% (CI, 5.1% to 5.5%) for Lung-RADS versus 21.8% (CI, 21.4% to 22.2%) for the NLST. [PMID:25664444]",
+     "citations": [
+      "PMID:25664444"
+     ],
+     "context_ids": [
+      "PMID:25664444",
+      "PMID:28577626",
+      "PMID:25369325",
+      "PMID:24258563",
+      "PMID:36563698"
+     ],
+     "gold": [
+      "PMID:25664444"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.6666666666666666
+    },
+    {
+     "question": "How does stereotactic ablative radiotherapy compare with lobectomy for operable stage I NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9995,
+     "answer": "Stereotactic ablative radiotherapy (SABR) shows higher survival rates compared to surgery for operable early-stage non-small cell lung cancer (NSCLC) when analyzed in a pooled analysis of two randomized trials [PMID:25981812]. The adjusted hazard ratio for overall survival was 0.14 [95% CI 0.017-1.190], indicating a significant reduction in risk associated with SABR [PMID:25981812]. Additionally, a propensity-matched analysis involving a surgical cohort from the MD Anderson Department of Thoracic and Cardiovascular Surgery's prospectively registered, contemporary institutional cohort of patients who underwent video-assisted thoracoscopic surgical lobectomy with mediastinal lymph node dissection (VATS L-MLND) also supports this conclusion, showing equivalence in terms of loco-regional control and cancer-specific survival [PMID:34529930].",
+     "citations": [
+      "PMID:25981812",
+      "PMID:34529930"
+     ],
+     "context_ids": [
+      "PMID:25981812",
+      "PMID:25761997",
+      "PMID:34529930",
+      "PMID:40562304",
+      "PMID:27098533"
+     ],
+     "gold": [
+      "PMID:25981812",
+      "PMID:34529930"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "Is a five-fraction SBRT schedule safe for centrally located early-stage NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9997,
+     "answer": "Yes, a five-fraction SBRT schedule is safe for centrally located early-stage NSCLC based on the findings from the NRG Oncology/RTOG 0813 trial. [PMID:30943123]",
+     "citations": [
+      "PMID:30943123"
+     ],
+     "context_ids": [
+      "PMID:30943123",
+      "PMID:30056162",
+      "PMID:40265515",
+      "PMID:29759332",
+      "PMID:30105233"
+     ],
+     "gold": [
+      "PMID:30056162",
+      "PMID:30943123"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "What were the outcomes of neoadjuvant nivolumab plus chemotherapy in resectable NSCLC (CheckMate 816)?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9999,
+     "answer": "Neoadjuvant nivolumab plus chemotherapy demonstrated statistically significant improvements in event-free survival (EFS) and pathological complete response (pCR) versus chemotherapy alone in patients with resectable non-small-cell lung cancer (NSCLC) in a phase 3 trial. Here we report efficacy and safety outcomes in the Japanese subpopulation.\n\nOf the Japanese patients randomized, 93.9% (31/33) in the nivolumab plus chemotherapy arm and 82.9% (29/35) in the chemotherapy arm underwent surgery. At 21.5 months' minimum follow-up, median EFS was 30.6 months (95% confidence interval [CI], 16.8-not reached [NR]) with nivolumab plus chemotherapy versus 19.6 months (95% CI, 8.5-NR) with chemotherapy; hazard ratio, 0.60 (95% CI, 0.30-1.24).\n\nThe pCR rate was 30.3% (95% CI, 15.6-48.7) versus 5.7% (95% CI, 0.7-19.2), respectively; odds ratio, 7.17 (95% CI, 1.44-35.85). Grade 3/4 treatment-related adverse",
+     "citations": [],
+     "context_ids": [
+      "PMID:38098261",
+      "PMID:40454642",
+      "PMID:39778121",
+      "PMID:35403841",
+      "PMID:38749033"
+     ],
+     "gold": [
+      "PMID:35403841",
+      "PMID:38098261",
+      "PMID:40454642"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 1.0
+    },
+    {
+     "question": "What did KEYNOTE-671 show for perioperative pembrolizumab in early-stage NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9959,
+     "answer": "KEYNOTE-671 showed that adding perioperative pembrolizumab to neoadjuvant chemotherapy significantly improved event-free survival (EFS) and overall survival (OS) compared with neoadjuvant chemotherapy and surgery alone in participants with early-stage non-small-cell lung cancer (NSCLC) in the phase III, randomized KEYNOTE-671 study.",
+     "citations": [],
+     "context_ids": [
+      "PMID:39288781",
+      "PMID:41203001",
+      "PMID:42628840",
+      "PMID:37272513",
+      "PMID:24565580"
+     ],
+     "gold": [
+      "PMID:37272513",
+      "PMID:41203001",
+      "PMID:42628840"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 1.0
+    },
+    {
+     "question": "What is the disease-free survival benefit of adjuvant osimertinib in resected EGFR-mutated stage IB-IIIA NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9997,
+     "answer": "Adjuvant osimertinib demonstrated a clinically significant disease-free survival (DFS) benefit with an adjusted hazard ratio (HR) of 0.20 [PMID:36720083]. The median disease-free survival (DFS) was 10.1 months with osimertinib compared to 5.2 months with placebo [PMID:36720083].",
+     "citations": [
+      "PMID:36720083"
+     ],
+     "context_ids": [
+      "PMID:36720083",
+      "PMID:40454705",
+      "PMID:39732365",
+      "NCT05338619",
+      "PMID:30444685"
+     ],
+     "gold": [
+      "PMID:36720083"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "What was the effect of adding atezolizumab to bevacizumab plus carboplatin-paclitaxel in metastatic nonsquamous NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.998,
+     "answer": "In the ABCP group, which included atezolizumab plus bevacizumab plus chemotherapy, the median progression-free survival was longer than in the BCP group [PMID:29863955].",
+     "citations": [
+      "PMID:29863955"
+     ],
+     "context_ids": [
+      "PMID:29863955",
+      "PMID:41339316",
+      "NCT04194203",
+      "PMID:35190375",
+      "NCT05654454"
+     ],
+     "gold": [
+      "PMID:29863955",
+      "PMID:35190375"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "How did nivolumab compare with docetaxel in previously treated advanced squamous NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9997,
+     "answer": "In the randomized, open-label, international phase 3 study evaluating nivolumab versus docetaxel in previously treated, advanced squamous NSCLC, the median overall survival was 9.2 months with nivolumab versus 6.0 months with docetaxel. The risk of death was 41% lower with nivolumab than with docetaxel (hazard ratio, 0.59; 95% CI, 0.44 to 0.79; P<0.001).",
+     "citations": [],
+     "context_ids": [
+      "PMID:26028407",
+      "PMID:33449799",
+      "PMID:26412456",
+      "NCT03808480",
+      "PMID:37866811"
+     ],
+     "gold": [
+      "PMID:26028407",
+      "PMID:33449799"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 0.5
+    },
+    {
+     "question": "What were the results of first-line nivolumab plus ipilimumab versus chemotherapy in advanced NSCLC (CheckMate 227)?",
+     "answerable": true,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.9997,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:40473108",
+      "PMID:36223558",
+      "PMID:37988950",
+      "PMID:33476593",
+      "PMID:31562796"
+     ],
+     "gold": [
+      "PMID:29658845",
+      "PMID:31562796",
+      "PMID:36223558",
+      "PMID:40473108"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "What is the efficacy of tarlatamab in small-cell lung cancer after platinum-based chemotherapy?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9999,
+     "answer": "Tarlatamab, a bispecific delta-like ligand 3-directed T-cell engager immunotherapy, received accelerated approval for the treatment of patients with previously treated small-cell lung cancer. Whether tarlatamab is more effective than chemotherapy in the treatment of patients whose small-cell lung cancer has progressed during or after initial platinum-based chemotherapy is not known.\n\nThe primary end point of the trial comparing tarlatamab with chemotherapy was overall survival. Tarlatamab treatment resulted in significantly longer overall survival than chemotherapy (median, 13.6 months [95% confidence interval {CI}, 11.1 to not reached] vs. 8.3 months [95% CI, 7.0 to 10.2]; stratified hazard ratio for death, 0.60; 95% CI, 0.47 to 0.77; P<0.001).\n\nAdditionally, tarlatamab treatment had a significant benefit with respect to progression-free survival [PMID:40454646].\n\nKey secondary end points were investigator-assessed progression-free survival and patient-reported outcomes [PMID:40454646].",
+     "citations": [
+      "PMID:40454646"
+     ],
+     "context_ids": [
+      "PMID:40454646",
+      "PMID:42933636",
+      "PMID:37535377",
+      "PMID:39589690",
+      "PMID:38730427"
+     ],
+     "gold": [
+      "PMID:40454646",
+      "PMID:42933636"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.6666666666666666
+    },
+    {
+     "question": "Does prophylactic cranial irradiation improve survival in extensive-disease small-cell lung cancer compared with observation?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9999,
+     "answer": "Yes, prophylactic cranial irradiation improves median progression-free survival versus observation in patients with extensive-disease small-cell lung cancer (10.1 vs 5.2 months) [PMID:28343976].",
+     "citations": [
+      "PMID:28343976"
+     ],
+     "context_ids": [
+      "PMID:28343976",
+      "PMID:27138756",
+      "PMID:31955000",
+      "PMID:40843764",
+      "PMID:32377108"
+     ],
+     "gold": [
+      "PMID:28343976"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "How comparable are the PD-L1 immunohistochemistry assays 22C3, 28-8, SP263 and SP142 in lung cancer?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9999,
+     "answer": "The Blueprint Programmed Death Ligand 1 (PD-L1) Immunohistochemistry (IHC) Assay Comparison Project found that the percentage of PD-L1-stained tumor cells was comparable when the 22C3, 28-8, and SP263 assays were used, whereas the SP142 assay exhibited fewer stained tumor cells overall. The variability of immune cell staining across the four assays appears to be higher than for tumor cell staining.",
+     "citations": [],
+     "context_ids": [
+      "PMID:27913228",
+      "PMID:30429026",
+      "PMID:29960281",
+      "PMID:30144837",
+      "PMID:27196116"
+     ],
+     "gold": [
+      "PMID:27913228",
+      "PMID:30429026"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 0.5
+    },
+    {
+     "question": "What did the AEGEAN trial show for perioperative durvalumab in resectable NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9952,
+     "answer": "The AEGEAN trial showed that perioperative durvalumab plus neoadjuvant chemotherapy, versus neoadjuvant chemotherapy alone, significantly improved event-free survival (p = 0.004) and pathologic complete response (p < 0.001; primary end points; modified intention-to-treat [mITT] population, which excluded patients with known EGFR or ALK aberrations) with a manageable safety profile in patients with resectable (R)-NSCLC.",
+     "citations": [],
+     "context_ids": [
+      "PMID:40545237",
+      "PMID:37870974",
+      "NCT06632327",
+      "PMID:38749033",
+      "PMID:31319991"
+     ],
+     "gold": [
+      "PMID:37870974",
+      "PMID:40545237"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 1.0
+    },
+    {
+     "question": "Which clinical trials test capmatinib or other MET inhibitors in NSCLC with MET exon 14 alterations?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9967,
+     "answer": "A Study of Capmatinib (INC280) in NSCLC Patients With MET Exon 14 Alterations Who Have Received Prior MET Inhibitor [NCT02750215]\n\nAPL-101 Study of Subjects With NSCLC With c-Met EXON 14 Skip Mutations and c-Met Dysregulation Advanced Solid Tumors [NCT03175224]",
+     "citations": [
+      "NCT02750215",
+      "NCT03175224"
+     ],
+     "context_ids": [
+      "NCT02750215",
+      "NCT03175224",
+      "PMID:41396253",
+      "PMID:35525790",
+      "PMID:33494549"
+     ],
+     "gold": [
+      "NCT02750215",
+      "NCT03175224",
+      "NCT07153770"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "Which clinical trials evaluate targeted therapy for RET fusion-positive NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9961,
+     "answer": "The ClinicalTrials.gov identifier [NCT02540824] evaluates apatinib in patients with RET fusion-positive advanced NSCLC. [NCT05364645] is a phase II trial testing the use of targeted treatment for RET positive advanced NSCLC using carboplatin and pemetrexed with or without selpercatinib. [NCT04268550] is a phase II LUNG-MAP treatment trial studying selpercatinib in patients with RET fusion-positive advanced NSCLC.",
+     "citations": [
+      "NCT02540824",
+      "NCT05364645",
+      "NCT04268550"
+     ],
+     "context_ids": [
+      "PMID:35525790",
+      "PMID:41396253",
+      "NCT04268550",
+      "NCT02540824",
+      "NCT05364645"
+     ],
+     "gold": [
+      "NCT02540824",
+      "NCT03131206",
+      "NCT04268550",
+      "NCT05364645"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.6666666666666666
+    },
+    {
+     "question": "Which trials use SBRT for oligoprogressive NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9974,
+     "answer": "A Study on Using SFRT With Standard Treatment for Oligoprogressive NSCLC [NCT07193641]\nEfficacy of Epidermal Growth Factor Receptor Tyrosine Kinase Inhibitor Combined With Early Stereotactic Body Radiation Therapy to the Primary Tumor in Advanced Non-small Cell Lung Cancer [NCT03727867]",
+     "citations": [
+      "NCT07193641",
+      "NCT03727867"
+     ],
+     "context_ids": [
+      "PMID:30105233",
+      "PMID:40265515",
+      "PMID:29759332",
+      "NCT07193641",
+      "NCT03727867"
+     ],
+     "gold": [
+      "NCT03808662",
+      "NCT07193641",
+      "PMID:30852467"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 0.5,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "Which clinical trials target HER2-mutant NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9744,
+     "answer": "The clinical trial NCT07178795 targets HER2-mutant advanced or metastatic non-squamous NSCLC. [NCT07178795]",
+     "citations": [
+      "NCT07178795"
+     ],
+     "context_ids": [
+      "PMID:40238068",
+      "PMID:21220471",
+      "NCT03178552",
+      "PMID:33494549",
+      "NCT07178795"
+     ],
+     "gold": [
+      "NCT02834936",
+      "NCT07178795"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.5
+    },
+    {
+     "question": "Was first-line erlotinib better than chemotherapy for advanced EGFR mutation-positive NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9998,
+     "answer": "Yes, first-line erlotinib was associated with a longer progression-free survival compared to chemotherapy [PMID:21783417].",
+     "citations": [
+      "PMID:21783417"
+     ],
+     "context_ids": [
+      "PMID:21783417",
+      "PMID:26899757",
+      "PMID:22285168",
+      "PMID:30885342",
+      "PMID:26181014"
+     ],
+     "gold": [
+      "PMID:21783417",
+      "PMID:22285168",
+      "PMID:24787964",
+      "PMID:26181014"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 1.0
+    },
+    {
+     "question": "Does adding ramucirumab to erlotinib improve outcomes in untreated EGFR-mutated metastatic NSCLC (RELAY)?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9998,
+     "answer": "Yes, adding ramucirumab to erlotinib improves outcomes in untreated EGFR-mutated metastatic NSCLC according to the RELAY study [PMID:39622410]. The study found that the hazard ratio for progression-free survival (HR = 0.59) was statistically significant compared to placebo [PMID:39622410], indicating a reduction in risk of progression-free death. Additionally, the median progression-free survival was longer in the ramucirumab plus erlotinib group (19.4 months) than in the placebo plus erlotinib group (12.4 months) [PMID:39622410].",
+     "citations": [
+      "PMID:39622410"
+     ],
+     "context_ids": [
+      "PMID:39622410",
+      "PMID:31591063",
+      "PMID:34281470",
+      "NCT05045404",
+      "PMID:39134529"
+     ],
+     "gold": [
+      "PMID:31591063",
+      "PMID:39622410"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.3333333333333333
+    },
+    {
+     "question": "Did afatinib improve overall survival versus chemotherapy in EGFR-mutated lung adenocarcinoma (LUX-Lung 3 and 6)?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9999,
+     "answer": "Yes, afatinib improved median overall survival versus chemotherapy in both LUX-Lung 3 and LUX-Lung 6 trials [PMID:25589191].",
+     "citations": [
+      "PMID:25589191"
+     ],
+     "context_ids": [
+      "PMID:25589191",
+      "PMID:24787964",
+      "PMID:23816960",
+      "PMID:31097085",
+      "PMID:32567494"
+     ],
+     "gold": [
+      "PMID:23816960",
+      "PMID:25589191"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "What is known about consolidation durvalumab after chemoradiotherapy for unresectable stage III NSCLC in PACIFIC-5?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9969,
+     "answer": "In the PACIFIC-5 trial, patients with unresectable stage III NSCLC were randomized to receive durvalumab 1500 mg or placebo intravenously every 4 weeks until disease progression, unacceptable toxicity, or consent withdrawal. The primary endpoint was progression-free survival (PFS) by blinded independent central review in the modified intention-to-treat population (mITT). The trial found that durvalumab showed a significant improvement in PFS compared to placebo, with a median progression-free survival of 17.1 months for the durvalumab group versus 5.2 months for the placebo group.",
+     "citations": [],
+     "context_ids": [
+      "PMID:41354932",
+      "PMID:41068447",
+      "PMID:31319991",
+      "NCT05338619",
+      "PMID:31749060"
+     ],
+     "gold": [
+      "PMID:41354932"
+     ],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": false,
+     "has_citation": false,
+     "faithfulness": 0.6666666666666666
+    },
+    {
+     "question": "What is the incidence of pneumonitis with PD-1 versus PD-L1 inhibitors in NSCLC?",
+     "answerable": true,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.9998,
+     "answer": "The incidence of pneumonitis with PD-1 inhibitors in NSCLC is significantly higher than with PD-L1 inhibitors, with PD-1 inhibitors showing a rate of 3.6% compared to 1.3%. [PMID:28499515]",
+     "citations": [
+      "PMID:28499515"
+     ],
+     "context_ids": [
+      "PMID:28499515",
+      "PMID:31319991",
+      "PMID:42240993",
+      "PMID:29931587",
+      "PMID:36075878"
+     ],
+     "gold": [
+      "PMID:28499515"
+     ],
+     "citation_validity": 1.0,
+     "citation_precision": 1.0,
+     "cites_any_gold": true,
+     "has_citation": true,
+     "faithfulness": 0.5
+    },
+    {
+     "question": "Does daily low-dose aspirin reduce lung cancer incidence in never-smokers?",
+     "answerable": false,
+     "abstained": false,
+     "abstain_reason": null,
+     "top_score": 0.437,
+     "answer": "No clear evidence was found regarding whether daily low-dose aspirin reduces lung cancer incidence in never-smokers [PMID:41680064].",
+     "citations": [
+      "PMID:41680064"
+     ],
+     "context_ids": [
+      "PMID:41114991",
+      "PMID:28577626",
+      "PMID:33687468",
+      "PMID:21406127",
+      "PMID:41680064"
+     ],
+     "gold": [],
+     "citation_validity": 1.0,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": true,
+     "faithfulness": 0.0
+    },
+    {
+     "question": "Does vitamin D supplementation improve survival after resection of NSCLC?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.6196,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:40562304",
+      "PMID:35671877",
+      "NCT00535275",
+      "PMID:29931587",
+      "PMID:30788233"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "Is acupuncture effective for treating EGFR-TKI-induced skin rash?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.1864,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:40434735",
+      "PMID:26364032",
+      "NCT06120140",
+      "PMID:27398628",
+      "PMID:32988903"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "Are e-cigarettes more effective than nicotine patches for smoking cessation in lung cancer patients?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.0716,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:21406127",
+      "PMID:27535387",
+      "PMID:40163214",
+      "PMID:28577626",
+      "PMID:33099449"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "What were the results of CAR-T cells targeting MUC16 in NSCLC?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.5018,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:30159341",
+      "PMID:36123348",
+      "PMID:36810079",
+      "PMID:34580079",
+      "PMID:29658848"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "What is the recommended dose of zorvatinib for ALK-positive NSCLC?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.9523,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:29074098",
+      "PMID:29352732",
+      "PMID:26598747",
+      "PMID:26708155",
+      "PMID:25428710"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "Does curcumin supplementation enhance the efficacy of osimertinib?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.4567,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "NCT02954523",
+      "PMID:41396253",
+      "PMID:40957291",
+      "PMID:35534623",
+      "NCT07038460"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "What did the phase 3 trial of vemurafenib in KRAS G13D-mutated NSCLC show?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.8887,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:31319991",
+      "PMID:38067288",
+      "NCT03178552",
+      "PMID:41068447",
+      "PMID:33582927"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "How much does osimertinib cost per month in Taiwan?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.0126,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:29151359",
+      "PMID:40454705",
+      "NCT04695925",
+      "PMID:36720083",
+      "NCT02954523"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    },
+    {
+     "question": "Does green tea consumption lower the risk of recurrence after SBRT for early-stage lung cancer?",
+     "answerable": false,
+     "abstained": true,
+     "abstain_reason": "llm",
+     "top_score": 0.6368,
+     "answer": "I cannot answer this from the retrieved evidence (insufficient evidence).",
+     "citations": [],
+     "context_ids": [
+      "PMID:31680724",
+      "NCT03727867",
+      "PMID:42702214",
+      "PMID:30105233",
+      "PMID:40265515"
+     ],
+     "gold": [],
+     "citation_validity": null,
+     "citation_precision": null,
+     "cites_any_gold": null,
+     "has_citation": null,
+     "faithfulness": null
+    }
+   ]
+  }
+ },
+ "gate_only_sweep": {
+  "0.1": 0.8,
+  "0.3": 0.825,
+  "0.5": 0.875,
+  "0.7": 0.95,
+  "0.9": 0.975,
+  "0.95": 0.975,
+  "0.99": 0.95
+ }
+}

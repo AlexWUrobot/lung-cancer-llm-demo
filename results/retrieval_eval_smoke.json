@@ -1,0 +1,252 @@
+{
+ "paired_bootstrap_p": {
+  "dense_vs_bm25": {
+   "ndcg@5": 1.0,
+   "mrr": 1.0
+  },
+  "hybrid_vs_bm25": {
+   "ndcg@5": 1.0,
+   "mrr": 1.0
+  },
+  "hybrid_rerank_vs_bm25": {
+   "ndcg@5": 1.0,
+   "mrr": 1.0
+  }
+ },
+ "n_questions": 3,
+ "n_docs": 27,
+ "device": "cuda",
+ "k": 5,
+ "smoke": true,
+ "embedding": "BAAI/bge-small-en-v1.5",
+ "reranker": "BAAI/bge-reranker-base",
+ "candidates_for_rerank": 50,
+ "summary": {
+  "bm25": {
+   "recall@5": 0.3333,
+   "mrr": 0.3333,
+   "ndcg@5": 0.3333,
+   "sec_per_query": 0.0002,
+   "ndcg@5_95ci": [
+    0.0,
+    1.0
+   ],
+   "mrr_95ci": [
+    0.0,
+    1.0
+   ]
+  },
+  "dense": {
+   "recall@5": 0.3333,
+   "mrr": 0.3333,
+   "ndcg@5": 0.3333,
+   "sec_per_query": 0.0621,
+   "ndcg@5_95ci": [
+    0.0,
+    1.0
+   ],
+   "mrr_95ci": [
+    0.0,
+    1.0
+   ]
+  },
+  "hybrid": {
+   "recall@5": 0.3333,
+   "mrr": 0.3333,
+   "ndcg@5": 0.3333,
+   "sec_per_query": 0.0042,
+   "ndcg@5_95ci": [
+    0.0,
+    1.0
+   ],
+   "mrr_95ci": [
+    0.0,
+    1.0
+   ]
+  },
+  "hybrid_rerank": {
+   "recall@5": 0.3333,
+   "mrr": 0.3333,
+   "ndcg@5": 0.3333,
+   "sec_per_query": 0.2294,
+   "ndcg@5_95ci": [
+    0.0,
+    1.0
+   ],
+   "mrr_95ci": [
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "per_query": [
+  {
+   "qid": "q01",
+   "method": "bm25",
+   "top5": [
+    "PMID:31751012",
+    "PMID:29151359",
+    "NCT06120140",
+    "PMID:40163214",
+    "PMID:40454646"
+   ],
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@5": 1.0
+  },
+  {
+   "qid": "q02",
+   "method": "bm25",
+   "top5": [
+    "PMID:31751012",
+    "PMID:29151359",
+    "PMID:37870974",
+    "PMID:40454646",
+    "PMID:35403841"
+   ],
+   "recall@5": 0.0,
+   "mrr": 0.0,
+   "ndcg@5": 0.0
+  },
+  {
+   "qid": "q03",
+   "method": "bm25",
+   "top5": [
+    "PMID:38686056",
+    "PMID:38637634",
+    "NCT04656652",
+    "NCT00103389",
+    "NCT03808558"
+   ],
+   "recall@5": 0.0,
+   "mrr": 0.0,
+   "ndcg@5": 0.0
+  },
+  {
+   "qid": "q01",
+   "method": "dense",
+   "top5": [
+    "PMID:31751012",
+    "PMID:29151359",
+    "NCT00585533",
+    "PMID:35534623",
+    "NCT06120140"
+   ],
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@5": 1.0
+  },
+  {
+   "qid": "q02",
+   "method": "dense",
+   "top5": [
+    "PMID:31751012",
+    "NCT06120140",
+    "PMID:29151359",
+    "NCT00585533",
+    "PMID:40454646"
+   ],
+   "recall@5": 0.0,
+   "mrr": 0.0,
+   "ndcg@5": 0.0
+  },
+  {
+   "qid": "q03",
+   "method": "dense",
+   "top5": [
+    "PMID:38686056",
+    "PMID:38637634",
+    "NCT04656652",
+    "NCT00103389",
+    "PMID:31751012"
+   ],
+   "recall@5": 0.0,
+   "mrr": 0.0,
+   "ndcg@5": 0.0
+  },
+  {
+   "qid": "q01",
+   "method": "hybrid",
+   "top5": [
+    "PMID:31751012",
+    "PMID:29151359",
+    "NCT06120140",
+    "NCT00585533",
+    "NCT00036647"
+   ],
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@5": 1.0
+  },
+  {
+   "qid": "q02",
+   "method": "hybrid",
+   "top5": [
+    "PMID:31751012",
+    "PMID:29151359",
+    "PMID:40454646",
+    "PMID:37870974",
+    "NCT06120140"
+   ],
+   "recall@5": 0.0,
+   "mrr": 0.0,
+   "ndcg@5": 0.0
+  },
+  {
+   "qid": "q03",
+   "method": "hybrid",
+   "top5": [
+    "PMID:38686056",
+    "PMID:38637634",
+    "NCT04656652",
+    "NCT00103389",
+    "NCT03808558"
+   ],
+   "recall@5": 0.0,
+   "mrr": 0.0,
+   "ndcg@5": 0.0
+  },
+  {
+   "qid": "q01",
+   "method": "hybrid_rerank",
+   "top5": [
+    "PMID:31751012",
+    "PMID:29151359",
+    "NCT00585533",
+    "PMID:40454642",
+    "NCT06120140"
+   ],
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@5": 1.0
+  },
+  {
+   "qid": "q02",
+   "method": "hybrid_rerank",
+   "top5": [
+    "PMID:31751012",
+    "NCT00585533",
+    "PMID:29151359",
+    "NCT06120140",
+    "PMID:37870974"
+   ],
+   "recall@5": 0.0,
+   "mrr": 0.0,
+   "ndcg@5": 0.0
+  },
+  {
+   "qid": "q03",
+   "method": "hybrid_rerank",
+   "top5": [
+    "PMID:38686056",
+    "PMID:38637634",
+    "NCT06120140",
+    "NCT04656652",
+    "PMID:35534623"
+   ],
+   "recall@5": 0.0,
+   "mrr": 0.0,
+   "ndcg@5": 0.0
+  }
+ ]
+}

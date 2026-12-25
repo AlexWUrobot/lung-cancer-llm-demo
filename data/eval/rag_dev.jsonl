@@ -1,0 +1,3 @@
+{"qid": "d01", "question": "What did CheckMate 057 show for nivolumab versus docetaxel in nonsquamous NSCLC?", "note": "dev question for prompt iteration only; not part of the eval set"}
+{"qid": "d02", "question": "How effective is alectinib in crizotinib-refractory ALK-rearranged NSCLC?", "note": "dev question for prompt iteration only"}
+{"qid": "d03", "question": "Does omega-3 fish oil prevent radiation pneumonitis?", "note": "dev question for prompt iteration only (expected: insufficient evidence)"}

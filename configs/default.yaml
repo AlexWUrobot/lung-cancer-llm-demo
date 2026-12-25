@@ -37,3 +37,12 @@ data:
     condition: non-small cell lung cancer
     advanced_filter: 'AREA[StudyType]INTERVENTIONAL AND (AREA[Phase]PHASE2 OR AREA[Phase]PHASE3)'
     max_records: 200
+
+rag:
+  index_dir: data/index
+  candidates: 50        # hybrid top-50 sent to the cross-encoder
+  top_k: 5
+  rrf_k: 60
+  abstain_threshold: 0.5  # max reranker probability below this -> abstain. Set a priori (not tuned on the eval set); a sweep is reported.
+  max_passage_chars: 1500
+  max_new_tokens: 300
