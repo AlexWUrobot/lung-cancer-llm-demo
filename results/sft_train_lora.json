@@ -1,0 +1,24 @@
+{
+ "method": "lora",
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "smoke": false,
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 5070",
+ "n_train": 2000,
+ "steps": 250,
+ "train_loss": 0.0043,
+ "eval_loss": 0.007,
+ "train_seconds": 368.1,
+ "load_seconds": 8.5,
+ "peak_vram_gb": 4.82,
+ "peak_vram_reserved_gb": 5.07,
+ "trainable_params": 18464768,
+ "lora": {
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": "all-linear"
+ },
+ "quantization": "bf16",
+ "gradient_checkpointing": true
+}

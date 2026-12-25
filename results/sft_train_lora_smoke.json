@@ -1,0 +1,24 @@
+{
+ "method": "lora",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "smoke": true,
+ "device": "cpu",
+ "gpu": null,
+ "n_train": 16,
+ "steps": 4,
+ "train_loss": 0.1736,
+ "eval_loss": null,
+ "train_seconds": 28.6,
+ "load_seconds": 3.4,
+ "peak_vram_gb": null,
+ "peak_vram_reserved_gb": null,
+ "trainable_params": 8798208,
+ "lora": {
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": "all-linear"
+ },
+ "quantization": "bf16",
+ "gradient_checkpointing": false
+}

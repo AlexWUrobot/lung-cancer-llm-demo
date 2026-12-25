@@ -1,0 +1,457 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "split": "test",
+ "n": 300,
+ "device": "cuda",
+ "smoke": false,
+ "templates": [
+  10,
+  11
+ ],
+ "systems": {
+  "base": {
+   "scores": {
+    "histology": {
+     "f1": 0.8975,
+     "precision": 0.9051,
+     "recall": 0.89,
+     "accuracy_incl_null": 0.89,
+     "support": 300
+    },
+    "tumor_size_cm": {
+     "f1": 0.9916,
+     "precision": 1.0,
+     "recall": 0.9833,
+     "accuracy_incl_null": 0.9833,
+     "support": 300
+    },
+    "T": {
+     "f1": 0.5673,
+     "precision": 1.0,
+     "recall": 0.396,
+     "accuracy_incl_null": 0.7,
+     "support": 149
+    },
+    "N": {
+     "f1": 0.3701,
+     "precision": 0.3585,
+     "recall": 0.3826,
+     "accuracy_incl_null": 0.51,
+     "support": 149
+    },
+    "M": {
+     "f1": 0.5154,
+     "precision": 0.6036,
+     "recall": 0.4497,
+     "accuracy_incl_null": 0.6433,
+     "support": 149
+    },
+    "EGFR": {
+     "f1": 0.3403,
+     "precision": 0.3042,
+     "recall": 0.3862,
+     "accuracy_incl_null": 0.41,
+     "support": 189
+    },
+    "ALK": {
+     "f1": 0.3241,
+     "precision": 0.2783,
+     "recall": 0.3879,
+     "accuracy_incl_null": 0.4333,
+     "support": 165
+    },
+    "KRAS": {
+     "f1": 0.4839,
+     "precision": 0.393,
+     "recall": 0.6294,
+     "accuracy_incl_null": 0.5133,
+     "support": 143
+    },
+    "PD_L1": {
+     "f1": 0.8755,
+     "precision": 0.8226,
+     "recall": 0.9358,
+     "accuracy_incl_null": 0.8067,
+     "support": 218
+    },
+    "macro_f1": 0.5962,
+    "valid_json_rate": 0.9833,
+    "all_fields_exact": 0.0667,
+    "seconds": 40.7
+   },
+   "examples": [
+    {
+     "case_id": "test-00000",
+     "output": "{\n  \"histology\": \"small cell carcinoma\",\n  \"tumor_size_cm\": 2.0,\n  \"T\": \"T1b\",\n  \"N\": \"N2\",\n  \"M\": \"M0\",\n  \"EGFR\": \"PD-L1 (TPS) | 30%\",\n  \"ALK\": null,\n  \"KRAS\": null,\n  \"PD_L1\": 30\n}",
+     "gold": {
+      "histology": "small cell carcinoma",
+      "tumor_size_cm": 2.0,
+      "T": "T1b",
+      "N": "N2",
+      "M": "M0",
+      "EGFR": null,
+      "ALK": null,
+      "KRAS": null,
+      "PD_L1": 30
+     }
+    },
+    {
+     "case_id": "test-00001",
+     "output": "```json\n{\n  \"histology\": \"lepidic-predominant adenocarcinoma\",\n  \"tumor_size_cm\": 1.8,\n  \"T\": null,\n  \"N\": null,\n  \"M\": null,\n  \"EGFR\": \"negative\",\n  \"ALK\": \"not rearranged\",\n  \"KRAS\": \"negative\",\n  \"PD_L1\": 0\n}\n```",
+     "gold": {
+      "histology": "adenocarcinoma",
+      "tumor_size_cm": 1.8,
+      "T": null,
+      "N": null,
+      "M": null,
+      "EGFR": "wild-type",
+      "ALK": "negative",
+      "KRAS": "wild-type",
+      "PD_L1": null
+     }
+    },
+    {
+     "case_id": "test-00002",
+     "output": "```json\n{\n  \"histology\": \"adenocarcinoma\",\n  \"tumor_size_cm\": 0.7,\n  \"T\": null,\n  \"N\": null,\n  \"M\": null,\n  \"EGFR\": \"negative\",\n  \"ALK\": \"not rearranged\",\n  \"KRAS\": \"wild-type\",\n  \"PD_L1\": 10\n}\n```",
+     "gold": {
+      "histology": "adenocarcinoma",
+      "tumor_size_cm": 0.7,
+      "T": null,
+      "N": null,
+      "M": null,
+      "EGFR": "wild-type",
+      "ALK": "negative",
+      "KRAS": null,
+      "PD_L1": 10
+     }
+    },
+    {
+     "case_id": "test-00003",
+     "output": "```json\n{\n  \"histology\": \"squamous cell carcinoma\",\n  \"tumor_size_cm\": 1,\n  \"T\": null,\n  \"N\": null,\n  \"M\": null,\n  \"EGFR\": null,\n  \"ALK\": \"result to follow\",\n  \"KRAS\": null,\n  \"PD_L1\": 5\n}\n```",
+     "gold": {
+      "histology": "squamous cell carcinoma",
+      "tumor_size_cm": 1.0,
+      "T": "T1a",
+      "N": "N0",
+      "M": "M0",
+      "EGFR": null,
+      "ALK": null,
+      "KRAS": null,
+      "PD_L1": 5
+     }
+    },
+    {
+     "case_id": "test-00004",
+     "output": "```json\n{\n  \"histology\": \"adenocarcinoma\",\n  \"tumor_size_cm\": 5.8,\n  \"T\": null,\n  \"N\": {\n    \"LN_10L\": \"+\",\n    \"LN_7\": \"+\",\n    \"LN_12L\": \"-\"\n  },\n  \"M\": null,\n  \"EGFR\": \"result to follow\",\n  \"ALK\": \"negative\",\n  \"KRAS\": \"wild-type\",\n  \"PD_L1\": 90\n}\n```",
+     "gold": {
+      "histology": "adenocarcinoma",
+      "tumor_size_cm": 5.8,
+      "T": null,
+      "N": null,
+      "M": null,
+      "EGFR": null,
+      "ALK": "negative",
+      "KRAS": "wild-type",
+      "PD_L1": 90
+     }
+    }
+   ]
+  },
+  "lora": {
+   "scores": {
+    "histology": {
+     "f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "accuracy_incl_null": 1.0,
+     "support": 300
+    },
+    "tumor_size_cm": {
+     "f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "accuracy_incl_null": 1.0,
+     "support": 300
+    },
+    "T": {
+     "f1": 0.9967,
+     "precision": 0.9933,
+     "recall": 1.0,
+     "accuracy_incl_null": 0.9967,
+     "support": 149
+    },
+    "N": {
+     "f1": 0.9967,
+     "precision": 0.9933,
+     "recall": 1.0,
+     "accuracy_incl_null": 0.9967,
+     "support": 149
+    },
+    "M": {
+     "f1": 0.9967,
+     "precision": 0.9933,
+     "recall": 1.0,
+     "accuracy_incl_null": 0.9967,
+     "support": 149
+    },
+    "EGFR": {
+     "f1": 0.9532,
+     "precision": 0.9943,
+     "recall": 0.9153,
+     "accuracy_incl_null": 0.9467,
+     "support": 189
+    },
+    "ALK": {
+     "f1": 0.9939,
+     "precision": 0.9939,
+     "recall": 0.9939,
+     "accuracy_incl_null": 0.9967,
+     "support": 165
+    },
+    "KRAS": {
+     "f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "accuracy_incl_null": 1.0,
+     "support": 143
+    },
+    "PD_L1": {
+     "f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "accuracy_incl_null": 1.0,
+     "support": 218
+    },
+    "macro_f1": 0.993,
+    "valid_json_rate": 1.0,
+    "all_fields_exact": 0.94,
+    "seconds": 49.1
+   },
+   "examples": [
+    {
+     "case_id": "test-00000",
+     "output": "{\"histology\": \"small cell carcinoma\", \"tumor_size_cm\": 2.0, \"T\": \"T1b\", \"N\": \"N2\", \"M\": \"M0\", \"EGFR\": null, \"ALK\": null, \"KRAS\": null, \"PD_L1\": 30}",
+     "gold": {
+      "histology": "small cell carcinoma",
+      "tumor_size_cm": 2.0,
+      "T": "T1b",
+      "N": "N2",
+      "M": "M0",
+      "EGFR": null,
+      "ALK": null,
+      "KRAS": null,
+      "PD_L1": 30
+     }
+    },
+    {
+     "case_id": "test-00001",
+     "output": "{\"histology\": \"adenocarcinoma\", \"tumor_size_cm\": 1.8, \"T\": null, \"N\": null, \"M\": null, \"EGFR\": \"wild-type\", \"ALK\": \"negative\", \"KRAS\": \"wild-type\", \"PD_L1\": null}",
+     "gold": {
+      "histology": "adenocarcinoma",
+      "tumor_size_cm": 1.8,
+      "T": null,
+      "N": null,
+      "M": null,
+      "EGFR": "wild-type",
+      "ALK": "negative",
+      "KRAS": "wild-type",
+      "PD_L1": null
+     }
+    },
+    {
+     "case_id": "test-00002",
+     "output": "{\"histology\": \"adenocarcinoma\", \"tumor_size_cm\": 0.7, \"T\": null, \"N\": null, \"M\": null, \"EGFR\": \"wild-type\", \"ALK\": \"negative\", \"KRAS\": null, \"PD_L1\": 10}",
+     "gold": {
+      "histology": "adenocarcinoma",
+      "tumor_size_cm": 0.7,
+      "T": null,
+      "N": null,
+      "M": null,
+      "EGFR": "wild-type",
+      "ALK": "negative",
+      "KRAS": null,
+      "PD_L1": 10
+     }
+    },
+    {
+     "case_id": "test-00003",
+     "output": "{\"histology\": \"squamous cell carcinoma\", \"tumor_size_cm\": 1.0, \"T\": \"T1a\", \"N\": \"N0\", \"M\": \"M0\", \"EGFR\": null, \"ALK\": null, \"KRAS\": null, \"PD_L1\": 5}",
+     "gold": {
+      "histology": "squamous cell carcinoma",
+      "tumor_size_cm": 1.0,
+      "T": "T1a",
+      "N": "N0",
+      "M": "M0",
+      "EGFR": null,
+      "ALK": null,
+      "KRAS": null,
+      "PD_L1": 5
+     }
+    },
+    {
+     "case_id": "test-00004",
+     "output": "{\"histology\": \"adenocarcinoma\", \"tumor_size_cm\": 5.8, \"T\": null, \"N\": null, \"M\": null, \"EGFR\": null, \"ALK\": \"negative\", \"KRAS\": \"wild-type\", \"PD_L1\": 90}",
+     "gold": {
+      "histology": "adenocarcinoma",
+      "tumor_size_cm": 5.8,
+      "T": null,
+      "N": null,
+      "M": null,
+      "EGFR": null,
+      "ALK": "negative",
+      "KRAS": "wild-type",
+      "PD_L1": 90
+     }
+    }
+   ]
+  },
+  "qlora": {
+   "scores": {
+    "histology": {
+     "f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "accuracy_incl_null": 1.0,
+     "support": 300
+    },
+    "tumor_size_cm": {
+     "f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "accuracy_incl_null": 1.0,
+     "support": 300
+    },
+    "T": {
+     "f1": 0.9967,
+     "precision": 0.9933,
+     "recall": 1.0,
+     "accuracy_incl_null": 0.9967,
+     "support": 149
+    },
+    "N": {
+     "f1": 0.9933,
+     "precision": 0.9933,
+     "recall": 0.9933,
+     "accuracy_incl_null": 0.9967,
+     "support": 149
+    },
+    "M": {
+     "f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "accuracy_incl_null": 1.0,
+     "support": 149
+    },
+    "EGFR": {
+     "f1": 0.9259,
+     "precision": 0.9259,
+     "recall": 0.9259,
+     "accuracy_incl_null": 0.9533,
+     "support": 189
+    },
+    "ALK": {
+     "f1": 0.9879,
+     "precision": 0.9879,
+     "recall": 0.9879,
+     "accuracy_incl_null": 0.9933,
+     "support": 165
+    },
+    "KRAS": {
+     "f1": 0.958,
+     "precision": 0.958,
+     "recall": 0.958,
+     "accuracy_incl_null": 0.98,
+     "support": 143
+    },
+    "PD_L1": {
+     "f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "accuracy_incl_null": 1.0,
+     "support": 218
+    },
+    "macro_f1": 0.9846,
+    "valid_json_rate": 1.0,
+    "all_fields_exact": 0.94,
+    "seconds": 69.5
+   },
+   "examples": [
+    {
+     "case_id": "test-00000",
+     "output": "{\"histology\": \"small cell carcinoma\", \"tumor_size_cm\": 2.0, \"T\": \"T1b\", \"N\": \"N2\", \"M\": \"M0\", \"EGFR\": null, \"ALK\": null, \"KRAS\": null, \"PD_L1\": 30}",
+     "gold": {
+      "histology": "small cell carcinoma",
+      "tumor_size_cm": 2.0,
+      "T": "T1b",
+      "N": "N2",
+      "M": "M0",
+      "EGFR": null,
+      "ALK": null,
+      "KRAS": null,
+      "PD_L1": 30
+     }
+    },
+    {
+     "case_id": "test-00001",
+     "output": "{\"histology\": \"adenocarcinoma\", \"tumor_size_cm\": 1.8, \"T\": null, \"N\": null, \"M\": null, \"EGFR\": \"wild-type\", \"ALK\": \"negative\", \"KRAS\": \"wild-type\", \"PD_L1\": null}",
+     "gold": {
+      "histology": "adenocarcinoma",
+      "tumor_size_cm": 1.8,
+      "T": null,
+      "N": null,
+      "M": null,
+      "EGFR": "wild-type",
+      "ALK": "negative",
+      "KRAS": "wild-type",
+      "PD_L1": null
+     }
+    },
+    {
+     "case_id": "test-00002",
+     "output": "{\"histology\": \"adenocarcinoma\", \"tumor_size_cm\": 0.7, \"T\": null, \"N\": null, \"M\": null, \"EGFR\": \"wild-type\", \"ALK\": \"negative\", \"KRAS\": null, \"PD_L1\": 10}",
+     "gold": {
+      "histology": "adenocarcinoma",
+      "tumor_size_cm": 0.7,
+      "T": null,
+      "N": null,
+      "M": null,
+      "EGFR": "wild-type",
+      "ALK": "negative",
+      "KRAS": null,
+      "PD_L1": 10
+     }
+    },
+    {
+     "case_id": "test-00003",
+     "output": "{\"histology\": \"squamous cell carcinoma\", \"tumor_size_cm\": 1.0, \"T\": \"T1a\", \"N\": \"N0\", \"M\": \"M0\", \"EGFR\": null, \"ALK\": null, \"KRAS\": null, \"PD_L1\": 5}",
+     "gold": {
+      "histology": "squamous cell carcinoma",
+      "tumor_size_cm": 1.0,
+      "T": "T1a",
+      "N": "N0",
+      "M": "M0",
+      "EGFR": null,
+      "ALK": null,
+      "KRAS": null,
+      "PD_L1": 5
+     }
+    },
+    {
+     "case_id": "test-00004",
+     "output": "{\"histology\": \"adenocarcinoma\", \"tumor_size_cm\": 5.8, \"T\": null, \"N\": null, \"M\": null, \"EGFR\": null, \"ALK\": \"negative\", \"KRAS\": \"wild-type\", \"PD_L1\": 90}",
+     "gold": {
+      "histology": "adenocarcinoma",
+      "tumor_size_cm": 5.8,
+      "T": null,
+      "N": null,
+      "M": null,
+      "EGFR": null,
+      "ALK": "negative",
+      "KRAS": "wild-type",
+      "PD_L1": 90
+     }
+    }
+   ]
+  }
+ }
+}
