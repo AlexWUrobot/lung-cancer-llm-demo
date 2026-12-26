@@ -1,0 +1,386 @@
+{
+ "n": 300,
+ "smoke": false,
+ "templates": [
+  10,
+  11
+ ],
+ "systems": {
+  "rules_train_only": {
+   "scores": {
+    "T_acc": 0.4933,
+    "N_acc": 0.61,
+    "M_acc": 0.92,
+    "stage_acc": 0.37,
+    "format_ok": 1.0
+   }
+  },
+  "rules_train_val": {
+   "scores": {
+    "T_acc": 1.0,
+    "N_acc": 1.0,
+    "M_acc": 1.0,
+    "stage_acc": 1.0,
+    "format_ok": 1.0
+   }
+  },
+  "majority_class": {
+   "scores": {
+    "stage_acc": 0.2233,
+    "predicts": "IIIA"
+   }
+  },
+  "base": {
+   "scores": {
+    "T_acc": 0.2067,
+    "N_acc": 0.65,
+    "M_acc": 0.7733,
+    "stage_acc": 0.1567,
+    "format_ok": 0.0,
+    "mean_reward": 0.406,
+    "mean_output_chars": 28.1,
+    "seconds": 20.2
+   },
+   "top_confusions": [
+    [
+     "pred 0 / gold IIIA",
+     31
+    ],
+    [
+     "pred 0 / gold IVA",
+     21
+    ],
+    [
+     "pred 0 / gold IIB",
+     19
+    ],
+    [
+     "pred IIIA / gold IIB",
+     17
+    ],
+    [
+     "pred 0 / gold IIIB",
+     13
+    ],
+    [
+     "pred 0 / gold IB",
+     12
+    ],
+    [
+     "pred 0 / gold IA1",
+     11
+    ],
+    [
+     "pred IA2 / gold IB",
+     11
+    ]
+   ],
+   "examples": [
+    {
+     "case_id": "test-00000",
+     "output": "T: T4\nN: N3\nM: M1b\nStage: IVB",
+     "gold": {
+      "T": "T1b",
+      "N": "N2",
+      "M": "M0",
+      "stage": "IIIA"
+     }
+    },
+    {
+     "case_id": "test-00001",
+     "output": "T: T1b\nN: N0\nM: M0\nStage: IA2",
+     "gold": {
+      "T": "T1mi",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA1"
+     }
+    },
+    {
+     "case_id": "test-00002",
+     "output": "T: Tis\nN: N0\nM: M0\nStage: 0",
+     "gold": {
+      "T": "T1mi",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA1"
+     }
+    },
+    {
+     "case_id": "test-00003",
+     "output": "T: Tis\nN: N0\nM: M0\nStage: 0",
+     "gold": {
+      "T": "T1a",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA1"
+     }
+    }
+   ]
+  },
+  "grpo": {
+   "scores": {
+    "T_acc": 0.2367,
+    "N_acc": 0.64,
+    "M_acc": 0.8433,
+    "stage_acc": 0.3267,
+    "format_ok": 0.0,
+    "mean_reward": 0.597,
+    "mean_output_chars": 28.8,
+    "seconds": 34.0
+   },
+   "top_confusions": [
+    [
+     "pred IIIA / gold IIB",
+     38
+    ],
+    [
+     "pred IIIA / gold IB",
+     30
+    ],
+    [
+     "pred IIIA / gold IIIB",
+     27
+    ],
+    [
+     "pred IIIA / gold IA3",
+     16
+    ],
+    [
+     "pred IIIA / gold IIA",
+     11
+    ],
+    [
+     "pred IVA / gold IVB",
+     11
+    ],
+    [
+     "pred IA1 / gold IA2",
+     10
+    ],
+    [
+     "pred 0 / gold IVA",
+     7
+    ]
+   ],
+   "examples": [
+    {
+     "case_id": "test-00000",
+     "output": "T: T4\nN: N0\nM: M0\nStage: IIIA",
+     "gold": {
+      "T": "T1b",
+      "N": "N2",
+      "M": "M0",
+      "stage": "IIIA"
+     }
+    },
+    {
+     "case_id": "test-00001",
+     "output": "T: T1mi\nN: N0\nM: M0\nStage: IA1",
+     "gold": {
+      "T": "T1mi",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA1"
+     }
+    },
+    {
+     "case_id": "test-00002",
+     "output": "T: Tis\nN: N0\nM: M0\nStage: 0",
+     "gold": {
+      "T": "T1mi",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA1"
+     }
+    },
+    {
+     "case_id": "test-00003",
+     "output": "T: T1a\nN: N0\nM: M0\nStage: IA1",
+     "gold": {
+      "T": "T1a",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA1"
+     }
+    }
+   ]
+  },
+  "sft": {
+   "scores": {
+    "T_acc": 0.5033,
+    "N_acc": 0.8167,
+    "M_acc": 0.9133,
+    "stage_acc": 0.4933,
+    "format_ok": 0.9967,
+    "mean_reward": 0.9133,
+    "mean_output_chars": 245.1,
+    "seconds": 45.0
+   },
+   "top_confusions": [
+    [
+     "pred IVA / gold IVB",
+     15
+    ],
+    [
+     "pred IIIA / gold IIIB",
+     13
+    ],
+    [
+     "pred IIA / gold IIB",
+     13
+    ],
+    [
+     "pred IA3 / gold IB",
+     11
+    ],
+    [
+     "pred IIB / gold IIIA",
+     10
+    ],
+    [
+     "pred IA2 / gold IA1",
+     9
+    ],
+    [
+     "pred IB / gold IIIA",
+     9
+    ],
+    [
+     "pred IA2 / gold IIB",
+     7
+    ]
+   ],
+   "examples": [
+    {
+     "case_id": "test-00000",
+     "output": "<reasoning>\nPrimary tumor: size 2.0 cm -> T1b. Highest category -> T1b.\nNodes: 11R is ipsilateral intrapulmonary; 7 is subcarinal -> N2.\nMetastasis: none -> M0.\nStage group (AJCC 8th): T1b N2 M0 -> stage IIIA.\n</reasoning>\nT: T1b\nN: N2\nM: M0\nStage: IIIA",
+     "gold": {
+      "T": "T1b",
+      "N": "N2",
+      "M": "M0",
+      "stage": "IIIA"
+     }
+    },
+    {
+     "case_id": "test-00001",
+     "output": "<reasoning>\nPrimary tumor: size 1.8 cm -> T1b. Highest category -> T1b.\nNodes: no positive regional nodes -> N0.\nMetastasis: none -> M0.\nStage group (AJCC 8th): T1b N0 M0 -> stage IA2.\n</reasoning>\nT: T1b\nN: N0\nM: M0\nStage: IA2",
+     "gold": {
+      "T": "T1mi",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA1"
+     }
+    },
+    {
+     "case_id": "test-00002",
+     "output": "<reasoning>\nPrimary tumor: size 0.7 cm -> T1b. Highest category -> T1b.\nNodes: no positive regional nodes -> N0.\nMetastasis: none -> M0.\nStage group (AJCC 8th): T1b N0 M0 -> stage IA2.\n</reasoning>\nT: T1b\nN: N0\nM: M0\nStage: IA2",
+     "gold": {
+      "T": "T1mi",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA1"
+     }
+    },
+    {
+     "case_id": "test-00003",
+     "output": "<reasoning>\nPrimary tumor: size 1.0 cm -> T1a. Highest category -> T1a.\nNodes: no positive regional nodes -> N0.\nMetastasis: none -> M0.\nStage group (AJCC 8th): T1a N0 M0 -> stage IA1.\n</reasoning>\nT: T1a\nN: N0\nM: M0\nStage: IA1",
+     "gold": {
+      "T": "T1a",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA1"
+     }
+    }
+   ]
+  },
+  "sft_grpo": {
+   "scores": {
+    "T_acc": 0.5767,
+    "N_acc": 0.8033,
+    "M_acc": 0.92,
+    "stage_acc": 0.5467,
+    "format_ok": 0.9967,
+    "mean_reward": 0.9733,
+    "mean_output_chars": 250.3,
+    "seconds": 77.0
+   },
+   "top_confusions": [
+    [
+     "pred IIIA / gold IIIB",
+     16
+    ],
+    [
+     "pred IVA / gold IVB",
+     16
+    ],
+    [
+     "pred IIA / gold IIB",
+     10
+    ],
+    [
+     "pred IA2 / gold IA1",
+     9
+    ],
+    [
+     "pred IA3 / gold IB",
+     9
+    ],
+    [
+     "pred IB / gold IIIA",
+     8
+    ],
+    [
+     "pred IA3 / gold IIB",
+     6
+    ],
+    [
+     "pred IIB / gold IIIA",
+     5
+    ]
+   ],
+   "examples": [
+    {
+     "case_id": "test-00000",
+     "output": "<reasoning>\nPrimary tumor: size 2.0 cm -> T1c. Highest category -> T1c.\nNodes: 11R is ipsilateral intrapulmonary; 7 is subcarinal -> N2.\nMetastasis: none -> M0.\nStage group (AJCC 8th): T1c N2 M0 -> stage IIIA.\n</reasoning>\nT: T1c\nN: N2\nM: M0\nStage: IIIA",
+     "gold": {
+      "T": "T1b",
+      "N": "N2",
+      "M": "M0",
+      "stage": "IIIA"
+     }
+    },
+    {
+     "case_id": "test-00001",
+     "output": "<reasoning>\nPrimary tumor: size 1.8 cm -> T1b. Highest category -> T1b.\nNodes: no positive regional nodes -> N0.\nMetastasis: none -> M0.\nStage group (AJCC 8th): T1b N0 M0 -> stage IA2.\n</reasoning>\nT: T1b\nN: N0\nM: M0\nStage: IA2",
+     "gold": {
+      "T": "T1mi",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA1"
+     }
+    },
+    {
+     "case_id": "test-00002",
+     "output": "<reasoning>\nPrimary tumor: size 0.7 cm -> T1b. Highest category -> T1b.\nNodes: no positive regional nodes -> N0.\nMetastasis: none -> M0.\nStage group (AJCC 8th): T1b N0 M0 -> stage IA2.\n</reasoning>\nT: T1b\nN: N0\nM: M0\nStage: IA2",
+     "gold": {
+      "T": "T1mi",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA1"
+     }
+    },
+    {
+     "case_id": "test-00003",
+     "output": "<reasoning>\nPrimary tumor: size 1.0 cm -> T1a. Highest category -> T1a.\nNodes: no positive regional nodes -> N0.\nMetastasis: none -> M0.\nStage group (AJCC 8th): T1a N0 M0 -> stage IA1.\n</reasoning>\nT: T1a\nN: N0\nM: M0\nStage: IA1",
+     "gold": {
+      "T": "T1a",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA1"
+     }
+    }
+   ]
+  }
+ }
+}

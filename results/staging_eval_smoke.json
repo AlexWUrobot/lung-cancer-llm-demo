@@ -1,0 +1,321 @@
+{
+ "n": 6,
+ "smoke": true,
+ "templates": [
+  11
+ ],
+ "systems": {
+  "rules_train_only": {
+   "scores": {
+    "T_acc": 0.0,
+    "N_acc": 0.5,
+    "M_acc": 1.0,
+    "stage_acc": 0.3333,
+    "format_ok": 1.0
+   }
+  },
+  "rules_train_val": {
+   "scores": {
+    "T_acc": 1.0,
+    "N_acc": 1.0,
+    "M_acc": 1.0,
+    "stage_acc": 1.0,
+    "format_ok": 1.0
+   }
+  },
+  "majority_class": {
+   "scores": {
+    "stage_acc": 0.0,
+    "predicts": "IIB"
+   }
+  },
+  "base": {
+   "scores": {
+    "T_acc": 0.0,
+    "N_acc": 0.0,
+    "M_acc": 0.0,
+    "stage_acc": 0.0,
+    "format_ok": 0.0,
+    "mean_reward": 0.0,
+    "mean_output_chars": 92.3,
+    "seconds": 0.7
+   },
+   "top_confusions": [
+    [
+     "pred None / gold IIIA",
+     2
+    ],
+    [
+     "pred None / gold IVA",
+     2
+    ],
+    [
+     "pred None / gold IIIB",
+     1
+    ],
+    [
+     "pred None / gold IA3",
+     1
+    ]
+   ],
+   "examples": [
+    {
+     "case_id": "test-00000",
+     "output": "**T: Adenocarcinoma in situ**\n**N: No lymph nodes found**\n**M: Not specified**\n\n**Stage:** T1a",
+     "gold": {
+      "T": "T3",
+      "N": "N2",
+      "M": "M0",
+      "stage": "IIIB"
+     }
+    },
+    {
+     "case_id": "test-00001",
+     "output": "**T: Adenocarcinoma in situ**\n\n**N: No lymph nodes detected**\n\n**M: Not applicable**\n\n**Stage:** T1a",
+     "gold": {
+      "T": "T4",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IIIA"
+     }
+    },
+    {
+     "case_id": "test-00002",
+     "output": "**T: Adenocarcinoma in situ**\n**N: No distant metastasis**\n**M: Not specified**\n**Stage:** T1a",
+     "gold": {
+      "T": "T1c",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA3"
+     }
+    },
+    {
+     "case_id": "test-00003",
+     "output": "**T: Adenocarcinoma in situ**\n\n**N: No lymph nodes found**\n\n**M: Not specified**\n\n**Stage:** Stage 1A",
+     "gold": {
+      "T": "T1c",
+      "N": "N0",
+      "M": "M1b",
+      "stage": "IVA"
+     }
+    }
+   ]
+  },
+  "grpo": {
+   "scores": {
+    "T_acc": 0.0,
+    "N_acc": 0.0,
+    "M_acc": 0.0,
+    "stage_acc": 0.0,
+    "format_ok": 0.0,
+    "mean_reward": 0.0,
+    "mean_output_chars": 91.0,
+    "seconds": 0.9
+   },
+   "top_confusions": [
+    [
+     "pred None / gold IIIA",
+     2
+    ],
+    [
+     "pred None / gold IVA",
+     2
+    ],
+    [
+     "pred None / gold IIIB",
+     1
+    ],
+    [
+     "pred None / gold IA3",
+     1
+    ]
+   ],
+   "examples": [
+    {
+     "case_id": "test-00000",
+     "output": "**T: Adenocarcinoma in situ**\n**N: No lymph nodes found**\n**M: Not specified**\n\n**Stage:** T1a",
+     "gold": {
+      "T": "T3",
+      "N": "N2",
+      "M": "M0",
+      "stage": "IIIB"
+     }
+    },
+    {
+     "case_id": "test-00001",
+     "output": "**T: Adenocarcinoma in situ**\n**N: No lymph nodes detected**\n**M: Not applicable**\n**Stage:** T1a",
+     "gold": {
+      "T": "T4",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IIIA"
+     }
+    },
+    {
+     "case_id": "test-00002",
+     "output": "**T: Adenocarcinoma in situ**\n**N: No distant metastasis**\n**M: Not specified**\n**Stage:** T1a",
+     "gold": {
+      "T": "T1c",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA3"
+     }
+    },
+    {
+     "case_id": "test-00003",
+     "output": "**T: Adenocarcinoma in situ**\n**N: No lymph nodes found**\n**M: Not specified**\n\n**Stage:** Stage 1A",
+     "gold": {
+      "T": "T1c",
+      "N": "N0",
+      "M": "M1b",
+      "stage": "IVA"
+     }
+    }
+   ]
+  },
+  "sft": {
+   "scores": {
+    "T_acc": 0.0,
+    "N_acc": 0.0,
+    "M_acc": 0.0,
+    "stage_acc": 0.0,
+    "format_ok": 0.0,
+    "mean_reward": 0.0,
+    "mean_output_chars": 90.5,
+    "seconds": 0.5
+   },
+   "top_confusions": [
+    [
+     "pred None / gold IIIA",
+     2
+    ],
+    [
+     "pred None / gold IVA",
+     2
+    ],
+    [
+     "pred None / gold IIIB",
+     1
+    ],
+    [
+     "pred None / gold IA3",
+     1
+    ]
+   ],
+   "examples": [
+    {
+     "case_id": "test-00000",
+     "output": "**T: Adenocarcinoma in situ**\n**N: No lymph nodes found**\n**M: Not specified**\n**Stage:** T1a",
+     "gold": {
+      "T": "T3",
+      "N": "N2",
+      "M": "M0",
+      "stage": "IIIB"
+     }
+    },
+    {
+     "case_id": "test-00001",
+     "output": "**T: Adenocarcinoma in situ**\n**N: No lymph nodes detected**\n**M: Not applicable**\n**Stage:** T1a",
+     "gold": {
+      "T": "T4",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IIIA"
+     }
+    },
+    {
+     "case_id": "test-00002",
+     "output": "**T: Adenocarcinoma in situ**\n**N: No distant metastasis**\n**M: Not specified**\n**Stage:** T1a",
+     "gold": {
+      "T": "T1c",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA3"
+     }
+    },
+    {
+     "case_id": "test-00003",
+     "output": "**T: Adenocarcinoma in situ**\n**N: No lymph nodes found**\n**M: Not specified**\n\n**Stage:** Stage 1A",
+     "gold": {
+      "T": "T1c",
+      "N": "N0",
+      "M": "M1b",
+      "stage": "IVA"
+     }
+    }
+   ]
+  },
+  "sft_grpo": {
+   "scores": {
+    "T_acc": 0.0,
+    "N_acc": 0.0,
+    "M_acc": 0.0,
+    "stage_acc": 0.0,
+    "format_ok": 0.0,
+    "mean_reward": 0.0,
+    "mean_output_chars": 90.7,
+    "seconds": 0.9
+   },
+   "top_confusions": [
+    [
+     "pred None / gold IIIA",
+     2
+    ],
+    [
+     "pred None / gold IVA",
+     2
+    ],
+    [
+     "pred None / gold IIIB",
+     1
+    ],
+    [
+     "pred None / gold IA3",
+     1
+    ]
+   ],
+   "examples": [
+    {
+     "case_id": "test-00000",
+     "output": "**T: Adenocarcinoma in situ**\n**N: No lymph nodes found**\n**M: Not specified**\n\n**Stage:** T1a",
+     "gold": {
+      "T": "T3",
+      "N": "N2",
+      "M": "M0",
+      "stage": "IIIB"
+     }
+    },
+    {
+     "case_id": "test-00001",
+     "output": "**T: Adenocarcinoma in situ**\n**N: No lymph nodes detected**\n**M: Not applicable**\n**Stage:** T1a",
+     "gold": {
+      "T": "T4",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IIIA"
+     }
+    },
+    {
+     "case_id": "test-00002",
+     "output": "**T: Adenocarcinoma in situ**\n**N: No distant metastasis**\n**M: Not specified**\n**Stage:** T1a",
+     "gold": {
+      "T": "T1c",
+      "N": "N0",
+      "M": "M0",
+      "stage": "IA3"
+     }
+    },
+    {
+     "case_id": "test-00003",
+     "output": "**T: Adenocarcinoma in situ**\n**N: No lymph nodes found**\n**M: Not specified**\n\n**Stage:** Stage 1A",
+     "gold": {
+      "T": "T1c",
+      "N": "N0",
+      "M": "M1b",
+      "stage": "IVA"
+     }
+    }
+   ]
+  }
+ }
+}

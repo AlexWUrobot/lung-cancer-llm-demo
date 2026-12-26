@@ -1,0 +1,49 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "smoke": true,
+ "steps": 2,
+ "train_seconds": 3.6,
+ "peak_vram_gb": 1.58,
+ "config": {
+  "model": "generator_small",
+  "max_steps": 2,
+  "per_device_batch": 4,
+  "grad_accum": 1,
+  "num_generations": 2,
+  "max_completion_length": 64,
+  "lr": 2e-05,
+  "beta": 0.04,
+  "temperature": 0.9,
+  "n_train": 8,
+  "n_eval": 6
+ },
+ "loss_type": "grpo",
+ "lora": {
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": "all-linear"
+ },
+ "log": [
+  {
+   "loss": -2.9802322387695312e-08,
+   "completions/mean_length": 25.75,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.05000000074505806,
+   "reward_std": 0.057735029608011246,
+   "kl": 0.0,
+   "entropy": 0.6017681360244751,
+   "step": 1
+  },
+  {
+   "loss": 0.00013098075578454882,
+   "completions/mean_length": 30.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.0,
+   "reward_std": 0.0,
+   "kl": 0.003100826870650053,
+   "entropy": 0.942401647567749,
+   "step": 2
+  }
+ ]
+}

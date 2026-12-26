@@ -1,0 +1,49 @@
+{
+ "model": "outputs/staging_sft_smoke/merged",
+ "smoke": true,
+ "steps": 2,
+ "train_seconds": 4.4,
+ "peak_vram_gb": 1.62,
+ "config": {
+  "model": "generator_small",
+  "max_steps": 2,
+  "per_device_batch": 4,
+  "grad_accum": 1,
+  "num_generations": 2,
+  "max_completion_length": 64,
+  "lr": 2e-05,
+  "beta": 0.04,
+  "temperature": 0.9,
+  "n_train": 8,
+  "n_eval": 6
+ },
+ "loss_type": "grpo",
+ "lora": {
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": "all-linear"
+ },
+ "log": [
+  {
+   "loss": 0.0,
+   "completions/mean_length": 36.0,
+   "completions/clipped_ratio": 0.25,
+   "reward": 0.07500000298023224,
+   "reward_std": 0.09574271738529205,
+   "kl": 0.0,
+   "entropy": 0.7505083084106445,
+   "step": 1
+  },
+  {
+   "loss": 6.400555139407516e-05,
+   "completions/mean_length": 27.75,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.02500000037252903,
+   "reward_std": 0.05000000074505806,
+   "kl": 0.0016565736150369048,
+   "entropy": 1.0298720598220825,
+   "step": 2
+  }
+ ]
+}

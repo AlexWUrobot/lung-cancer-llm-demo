@@ -76,3 +76,8 @@ rlhf:
               response_length: 200, lr: 1.0e-5, kl_coef: 0.05, temperature: 0.7, missing_eos_penalty: 1.0}
   ppo_smoke: {total_episodes: 16, per_device_batch: 4, grad_accum: 1, num_ppo_epochs: 1, num_mini_batches: 1,
               response_length: 32, lr: 1.0e-5, kl_coef: 0.05, temperature: 0.7, missing_eos_penalty: 1.0}
+
+staging_sft:                     # SFT cold start for task 3 (format + reasoning traces), then GRPO on top
+  output_dir: outputs/staging_sft
+  full:  {model: generator, n_train: 500, per_device_batch: 4, grad_accum: 2, lr: 1.0e-4}
+  smoke: {model: generator_small, n_train: 8, per_device_batch: 2, grad_accum: 1, lr: 1.0e-4, max_steps: 2}

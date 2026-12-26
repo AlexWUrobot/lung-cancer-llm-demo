@@ -1,0 +1,8 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "n_train": 8,
+ "steps": 2,
+ "train_loss": 2.0217,
+ "train_seconds": 1.2,
+ "merged_path": "outputs/staging_sft_smoke/merged"
+}

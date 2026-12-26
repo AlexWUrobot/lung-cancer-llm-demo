@@ -1,0 +1,1529 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "smoke": false,
+ "steps": 150,
+ "train_seconds": 949.6,
+ "peak_vram_gb": 5.57,
+ "config": {
+  "model": "generator",
+  "max_steps": 150,
+  "per_device_batch": 8,
+  "grad_accum": 2,
+  "num_generations": 8,
+  "max_completion_length": 384,
+  "lr": 2e-05,
+  "beta": 0.04,
+  "temperature": 0.9,
+  "n_train": 2000,
+  "n_eval": 300
+ },
+ "loss_type": "grpo",
+ "lora": {
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": "all-linear"
+ },
+ "log": [
+  {
+   "loss": 3.725290298461914e-08,
+   "completions/mean_length": 20.25,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.2562499940395355,
+   "reward_std": 0.23371991515159607,
+   "kl": 0.0,
+   "entropy": 0.15595215559005737,
+   "step": 1
+  },
+  {
+   "loss": 2.2120773792266846e-05,
+   "completions/mean_length": 26.5,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.21250000596046448,
+   "reward_std": 0.2825479507446289,
+   "kl": 0.0005847342399647459,
+   "entropy": 0.29001879692077637,
+   "step": 2
+  },
+  {
+   "loss": 3.536045551300049e-05,
+   "completions/mean_length": 21.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.3687500059604645,
+   "reward_std": 0.42224597930908203,
+   "kl": 0.0008847953286021948,
+   "entropy": 0.24609121680259705,
+   "step": 3
+  },
+  {
+   "loss": 8.881092071533203e-06,
+   "completions/mean_length": 20.4375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.22499999403953552,
+   "reward_std": 0.044721364974975586,
+   "kl": 0.00022336726397043094,
+   "entropy": 0.1293850876390934,
+   "step": 4
+  },
+  {
+   "loss": 5.1647424697875977e-05,
+   "completions/mean_length": 21.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.23125000298023224,
+   "reward_std": 0.27741366624832153,
+   "kl": 0.0013267348404042423,
+   "entropy": 0.22541850060224533,
+   "step": 5
+  },
+  {
+   "loss": 0.00012706220149993896,
+   "completions/mean_length": 20.5,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.21875,
+   "reward_std": 0.054390568286180496,
+   "kl": 0.003191314695868641,
+   "entropy": 0.1815737634897232,
+   "step": 6
+  },
+  {
+   "loss": 7.048249244689941e-05,
+   "completions/mean_length": 21.3125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.25,
+   "reward_std": 0.10327956080436707,
+   "kl": 0.0017692648980300874,
+   "entropy": 0.10698967799544334,
+   "step": 7
+  },
+  {
+   "loss": 0.00020959973335266113,
+   "completions/mean_length": 20.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.375,
+   "reward_std": 0.3768289089202881,
+   "kl": 0.0052256128983572125,
+   "entropy": 0.16863879561424255,
+   "step": 8
+  },
+  {
+   "loss": 0.00020117312669754028,
+   "completions/mean_length": 20.625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.25,
+   "reward_std": 0.2366432100534439,
+   "kl": 0.005041687050834298,
+   "entropy": 0.21844835579395294,
+   "step": 9
+  },
+  {
+   "loss": 0.0002968907356262207,
+   "completions/mean_length": 28.625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.33125001192092896,
+   "reward_std": 0.24418231844902039,
+   "kl": 0.006726475665345788,
+   "entropy": 0.29526735469698906,
+   "step": 10
+  },
+  {
+   "loss": 0.00017748773097991943,
+   "completions/mean_length": 21.5625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.7437499761581421,
+   "reward_std": 0.6054956316947937,
+   "kl": 0.004676791897509247,
+   "entropy": 0.16202795878052711,
+   "step": 11
+  },
+  {
+   "loss": 0.00033193081617355347,
+   "completions/mean_length": 22.9375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.7000000476837158,
+   "reward_std": 0.5006662607192993,
+   "kl": 0.0077921205665916204,
+   "entropy": 0.2318345382809639,
+   "step": 12
+  },
+  {
+   "loss": 0.0006194710731506348,
+   "completions/mean_length": 22.1875,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.19374999403953552,
+   "reward_std": 0.22647662460803986,
+   "kl": 0.01824049185961485,
+   "entropy": 0.20663266628980637,
+   "step": 13
+  },
+  {
+   "loss": 0.00029790401458740234,
+   "completions/mean_length": 21.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.3125,
+   "reward_std": 0.3575378954410553,
+   "kl": 0.007513621123507619,
+   "entropy": 0.2881765216588974,
+   "step": 14
+  },
+  {
+   "loss": 0.0014282017946243286,
+   "completions/mean_length": 20.6875,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.19375000894069672,
+   "reward_std": 0.09287088364362717,
+   "kl": 0.035404009744524956,
+   "entropy": 0.21878213435411453,
+   "step": 15
+  },
+  {
+   "loss": 0.0013248398900032043,
+   "completions/mean_length": 20.9375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.3125,
+   "reward_std": 0.44702720642089844,
+   "kl": 0.03378200065344572,
+   "entropy": 0.11419351398944855,
+   "step": 16
+  },
+  {
+   "loss": 0.0015701055526733398,
+   "completions/mean_length": 20.4375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.699999988079071,
+   "reward_std": 0.5785038471221924,
+   "kl": 0.039383524912409484,
+   "entropy": 0.07732309028506279,
+   "step": 17
+  },
+  {
+   "loss": 0.0009459070861339569,
+   "completions/mean_length": 20.1875,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.26249998807907104,
+   "reward_std": 0.2578759491443634,
+   "kl": 0.023515084758400917,
+   "entropy": 0.1290920302271843,
+   "step": 18
+  },
+  {
+   "loss": 0.0018744803965091705,
+   "completions/mean_length": 20.1875,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.33125001192092896,
+   "reward_std": 0.3927997946739197,
+   "kl": 0.04679250530898571,
+   "entropy": 0.1300494223833084,
+   "step": 19
+  },
+  {
+   "loss": 9.634876187192276e-05,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.0024087190395221114,
+   "entropy": 0.031127477064728737,
+   "step": 20
+  },
+  {
+   "loss": 0.0012118369340896606,
+   "completions/mean_length": 20.25,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.53125,
+   "reward_std": 0.5287958383560181,
+   "kl": 0.030401687137782574,
+   "entropy": 0.08188729360699654,
+   "step": 21
+  },
+  {
+   "loss": 0.0030345022678375244,
+   "completions/mean_length": 20.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.3375000059604645,
+   "reward_std": 0.2941088378429413,
+   "kl": 0.07603734359145164,
+   "entropy": 0.07953421398997307,
+   "step": 22
+  },
+  {
+   "loss": 0.0017746686935424805,
+   "completions/mean_length": 20.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.32499998807907104,
+   "reward_std": 0.2408319115638733,
+   "kl": 0.044174009934067726,
+   "entropy": 0.13150003924965858,
+   "step": 23
+  },
+  {
+   "loss": 0.0026668980717658997,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.28125,
+   "reward_std": 0.0403112918138504,
+   "kl": 0.06656743213534355,
+   "entropy": 0.05643998458981514,
+   "step": 24
+  },
+  {
+   "loss": 0.00144871324300766,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.23749999701976776,
+   "reward_std": 0.0806225836277008,
+   "kl": 0.036217086017131805,
+   "entropy": 0.06704103201627731,
+   "step": 25
+  },
+  {
+   "loss": 0.0027927234768867493,
+   "completions/mean_length": 20.375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.21875,
+   "reward_std": 0.09105858951807022,
+   "kl": 0.07008016481995583,
+   "entropy": 0.142471581697464,
+   "step": 26
+  },
+  {
+   "loss": 0.0011976957321166992,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.29375001788139343,
+   "reward_std": 0.02500000409781933,
+   "kl": 0.029910431243479252,
+   "entropy": 0.09150951355695724,
+   "step": 27
+  },
+  {
+   "loss": 0.0014474540948867798,
+   "completions/mean_length": 20.8125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.6937500238418579,
+   "reward_std": 0.534750759601593,
+   "kl": 0.036605119705200195,
+   "entropy": 0.1195395402610302,
+   "step": 28
+  },
+  {
+   "loss": 0.001644909381866455,
+   "completions/mean_length": 20.25,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.20625001192092896,
+   "reward_std": 0.2694902718067169,
+   "kl": 0.04141815938055515,
+   "entropy": 0.10111627355217934,
+   "step": 29
+  },
+  {
+   "loss": 0.001444488763809204,
+   "completions/mean_length": 20.9375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.29374998807907104,
+   "reward_std": 0.25421449542045593,
+   "kl": 0.034499929286539555,
+   "entropy": 0.08335277438163757,
+   "step": 30
+  },
+  {
+   "loss": 0.001195661723613739,
+   "completions/mean_length": 20.3125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.3375000059604645,
+   "reward_std": 0.2418677657842636,
+   "kl": 0.03158443793654442,
+   "entropy": 0.05204920284450054,
+   "step": 31
+  },
+  {
+   "loss": 0.0022608190774917603,
+   "completions/mean_length": 20.375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.5437500476837158,
+   "reward_std": 0.454560250043869,
+   "kl": 0.05810992233455181,
+   "entropy": 0.09302223846316338,
+   "step": 32
+  },
+  {
+   "loss": 0.0015368014574050903,
+   "completions/mean_length": 20.5,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.6937500238418579,
+   "reward_std": 0.5801939368247986,
+   "kl": 0.03836674056947231,
+   "entropy": 0.1029278077185154,
+   "step": 33
+  },
+  {
+   "loss": 0.0039675310254096985,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.28125,
+   "reward_std": 0.054390568286180496,
+   "kl": 0.09980758093297482,
+   "entropy": 0.054907795041799545,
+   "step": 34
+  },
+  {
+   "loss": 0.000949416309595108,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 1.0749999284744263,
+   "reward_std": 0.49732616543769836,
+   "kl": 0.023932187352329493,
+   "entropy": 0.09399840608239174,
+   "step": 35
+  },
+  {
+   "loss": 0.0007670670747756958,
+   "completions/mean_length": 20.25,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.5062500238418579,
+   "reward_std": 0.4479118287563324,
+   "kl": 0.019267255440354347,
+   "entropy": 0.09648961946368217,
+   "step": 36
+  },
+  {
+   "loss": 0.0008533410727977753,
+   "completions/mean_length": 20.1875,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.59375,
+   "reward_std": 0.529740571975708,
+   "kl": 0.02171462308615446,
+   "entropy": 0.09066291898488998,
+   "step": 37
+  },
+  {
+   "loss": 0.002209976315498352,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.28125,
+   "reward_std": 0.0403112918138504,
+   "kl": 0.05524680018424988,
+   "entropy": 0.08252356201410294,
+   "step": 38
+  },
+  {
+   "loss": 0.0006706118583679199,
+   "completions/mean_length": 20.6875,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8187500238418579,
+   "reward_std": 0.6013526320457458,
+   "kl": 0.017006296198815107,
+   "entropy": 0.09624598547816277,
+   "step": 39
+  },
+  {
+   "loss": 0.0008919835090637207,
+   "completions/mean_length": 20.25,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.2875000238418579,
+   "reward_std": 0.22472205758094788,
+   "kl": 0.022540748119354248,
+   "entropy": 0.11150716245174408,
+   "step": 40
+  },
+  {
+   "loss": 0.0007650218904018402,
+   "completions/mean_length": 20.25,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.5,
+   "reward_std": 0.421109676361084,
+   "kl": 0.019601031905040145,
+   "entropy": 0.10451618768274784,
+   "step": 41
+  },
+  {
+   "loss": 8.2977901911363e-05,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.0020744476933032274,
+   "entropy": 0.031682100147008896,
+   "step": 42
+  },
+  {
+   "loss": 0.0017512664198875427,
+   "completions/mean_length": 20.625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.34375,
+   "reward_std": 0.3829164505004883,
+   "kl": 0.04407687485218048,
+   "entropy": 0.17631859332323074,
+   "step": 43
+  },
+  {
+   "loss": 0.001663719303905964,
+   "completions/mean_length": 20.625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.5562500357627869,
+   "reward_std": 0.5202162861824036,
+   "kl": 0.042966704815626144,
+   "entropy": 0.12594295665621758,
+   "step": 44
+  },
+  {
+   "loss": 0.0021284744143486023,
+   "completions/mean_length": 20.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8187500238418579,
+   "reward_std": 0.5776028037071228,
+   "kl": 0.05332712270319462,
+   "entropy": 0.07144256681203842,
+   "step": 45
+  },
+  {
+   "loss": 0.0019473284482955933,
+   "completions/mean_length": 20.25,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.3187500238418579,
+   "reward_std": 0.24005210399627686,
+   "kl": 0.048855967819690704,
+   "entropy": 0.09996655210852623,
+   "step": 46
+  },
+  {
+   "loss": 0.0003903433680534363,
+   "completions/mean_length": 20.1875,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.33125001192092896,
+   "reward_std": 0.3400368094444275,
+   "kl": 0.00973321171477437,
+   "entropy": 0.08180081471800804,
+   "step": 47
+  },
+  {
+   "loss": 0.0020845532417297363,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.22499999403953552,
+   "reward_std": 0.044721364974975586,
+   "kl": 0.05358119495213032,
+   "entropy": 0.058507224544882774,
+   "step": 48
+  },
+  {
+   "loss": 0.0037196800112724304,
+   "completions/mean_length": 20.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.3062500059604645,
+   "reward_std": 0.21746648848056793,
+   "kl": 0.0929669700562954,
+   "entropy": 0.06537324376404285,
+   "step": 49
+  },
+  {
+   "loss": 0.009488552808761597,
+   "completions/mean_length": 20.1875,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.21875,
+   "reward_std": 0.09105858951807022,
+   "kl": 0.2403536681085825,
+   "entropy": 0.10636673495173454,
+   "step": 50
+  },
+  {
+   "loss": 0.002850279211997986,
+   "completions/mean_length": 22.4375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.17500001192092896,
+   "reward_std": 0.10000000894069672,
+   "kl": 0.07006323337554932,
+   "entropy": 0.23219040781259537,
+   "step": 51
+  },
+  {
+   "loss": 0.00285552442073822,
+   "completions/mean_length": 19.9375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.28125,
+   "reward_std": 0.054390568286180496,
+   "kl": 0.07067999057471752,
+   "entropy": 0.0436465535312891,
+   "step": 52
+  },
+  {
+   "loss": 0.0025000199675559998,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.78125,
+   "reward_std": 0.5127946734428406,
+   "kl": 0.06500947591848671,
+   "entropy": 0.049415189772844315,
+   "step": 53
+  },
+  {
+   "loss": 0.005317188799381256,
+   "completions/mean_length": 20.25,
+   "completions/clipped_ratio": 0.0,
+   "reward": 1.0812499523162842,
+   "reward_std": 0.43545952439308167,
+   "kl": 0.13718783482909203,
+   "entropy": 0.08663038909435272,
+   "step": 54
+  },
+  {
+   "loss": 0.0018747970461845398,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.28125,
+   "reward_std": 0.0403112918138504,
+   "kl": 0.047258976846933365,
+   "entropy": 0.07336936891078949,
+   "step": 55
+  },
+  {
+   "loss": 0.003752340329810977,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.0938085075467825,
+   "entropy": 0.03815147280693054,
+   "step": 56
+  },
+  {
+   "loss": 0.0026373639702796936,
+   "completions/mean_length": 20.5,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.3687500059604645,
+   "reward_std": 0.4077887535095215,
+   "kl": 0.06628907844424248,
+   "entropy": 0.1645495742559433,
+   "step": 57
+  },
+  {
+   "loss": 0.001879274845123291,
+   "completions/mean_length": 20.3125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.4812500476837158,
+   "reward_std": 0.5049340128898621,
+   "kl": 0.04784638062119484,
+   "entropy": 0.07312357425689697,
+   "step": 58
+  },
+  {
+   "loss": 0.008082281798124313,
+   "completions/mean_length": 20.5625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.46250003576278687,
+   "reward_std": 0.4773189425468445,
+   "kl": 0.19891319423913956,
+   "entropy": 0.12016809731721878,
+   "step": 59
+  },
+  {
+   "loss": 0.0017189085483551025,
+   "completions/mean_length": 20.1875,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.48750001192092896,
+   "reward_std": 0.49916601181030273,
+   "kl": 0.04368383251130581,
+   "entropy": 0.08752253279089928,
+   "step": 60
+  },
+  {
+   "loss": 0.0026583303697407246,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.06652410514652729,
+   "entropy": 0.0427249725908041,
+   "step": 61
+  },
+  {
+   "loss": 0.0030467212200164795,
+   "completions/mean_length": 20.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.24375000596046448,
+   "reward_std": 0.051234759390354156,
+   "kl": 0.07764595188200474,
+   "entropy": 0.0704380962997675,
+   "step": 62
+  },
+  {
+   "loss": 0.021339792758226395,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.6312500238418579,
+   "reward_std": 0.5363068580627441,
+   "kl": 0.5510913133621216,
+   "entropy": 0.046013010665774345,
+   "step": 63
+  },
+  {
+   "loss": 0.0012654364109039307,
+   "completions/mean_length": 20.3125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.28125,
+   "reward_std": 0.23443195223808289,
+   "kl": 0.031525714322924614,
+   "entropy": 0.10283119603991508,
+   "step": 64
+  },
+  {
+   "loss": 0.0038237813860177994,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.09559454023838043,
+   "entropy": 0.02645206917077303,
+   "step": 65
+  },
+  {
+   "loss": 0.003508046269416809,
+   "completions/mean_length": 20.375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.65625,
+   "reward_std": 0.5046038031578064,
+   "kl": 0.08780308812856674,
+   "entropy": 0.06767292134463787,
+   "step": 66
+  },
+  {
+   "loss": 0.002576872706413269,
+   "completions/mean_length": 20.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.20000000298023224,
+   "reward_std": 0.10954452306032181,
+   "kl": 0.06458474509418011,
+   "entropy": 0.0772875752300024,
+   "step": 67
+  },
+  {
+   "loss": 0.002736493945121765,
+   "completions/mean_length": 20.4375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.6750000715255737,
+   "reward_std": 0.5458937883377075,
+   "kl": 0.0673007108271122,
+   "entropy": 0.06405177339911461,
+   "step": 68
+  },
+  {
+   "loss": 0.006201699376106262,
+   "completions/mean_length": 20.4375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.34375,
+   "reward_std": 0.32653483748435974,
+   "kl": 0.15562686324119568,
+   "entropy": 0.06132275611162186,
+   "step": 69
+  },
+  {
+   "loss": 0.004555068910121918,
+   "completions/mean_length": 20.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8062500357627869,
+   "reward_std": 0.5904447436332703,
+   "kl": 0.11444137617945671,
+   "entropy": 0.06147433631122112,
+   "step": 70
+  },
+  {
+   "loss": 0.0043898336589336395,
+   "completions/mean_length": 20.1875,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.29375001788139343,
+   "reward_std": 0.339546263217926,
+   "kl": 0.11161824688315392,
+   "entropy": 0.06992597691714764,
+   "step": 71
+  },
+  {
+   "loss": 0.004794109612703323,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.15000000596046448,
+   "reward_std": 0.051639776676893234,
+   "kl": 0.1198548935353756,
+   "entropy": 0.05184387043118477,
+   "step": 72
+  },
+  {
+   "loss": 0.0003135983133688569,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8500000238418579,
+   "reward_std": 0.5680375695228577,
+   "kl": 0.007839957252144814,
+   "entropy": 0.006782588316127658,
+   "step": 73
+  },
+  {
+   "loss": 0.004235133528709412,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.65625,
+   "reward_std": 0.4471670389175415,
+   "kl": 0.10602336004376411,
+   "entropy": 0.04875957407057285,
+   "step": 74
+  },
+  {
+   "loss": 0.003393828868865967,
+   "completions/mean_length": 20.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 1.1375000476837158,
+   "reward_std": 0.42563676834106445,
+   "kl": 0.08540590479969978,
+   "entropy": 0.07563537731766701,
+   "step": 75
+  },
+  {
+   "loss": 0.0011345930397510529,
+   "completions/mean_length": 20.3125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.40625,
+   "reward_std": 0.4122600555419922,
+   "kl": 0.029091357719153166,
+   "entropy": 0.060979465022683144,
+   "step": 76
+  },
+  {
+   "loss": 0.002927742898464203,
+   "completions/mean_length": 20.25,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.3374999761581421,
+   "reward_std": 0.2604483366012573,
+   "kl": 0.07346181944012642,
+   "entropy": 0.0741124115884304,
+   "step": 77
+  },
+  {
+   "loss": 0.0031007714569568634,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.23749999701976776,
+   "reward_std": 0.07187952846288681,
+   "kl": 0.07751653715968132,
+   "entropy": 0.022418792359530926,
+   "step": 78
+  },
+  {
+   "loss": 0.0029990412294864655,
+   "completions/mean_length": 20.3125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.38749998807907104,
+   "reward_std": 0.39812061190605164,
+   "kl": 0.07432279363274574,
+   "entropy": 0.06280484236776829,
+   "step": 79
+  },
+  {
+   "loss": 0.003386855125427246,
+   "completions/mean_length": 20.3125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.16875000298023224,
+   "reward_std": 0.04787135869264603,
+   "kl": 0.0852450281381607,
+   "entropy": 0.10423527657985687,
+   "step": 80
+  },
+  {
+   "loss": 0.0073910923674702644,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.75,
+   "reward_std": 0.4647580087184906,
+   "kl": 0.18477731198072433,
+   "entropy": 0.02415983285754919,
+   "step": 81
+  },
+  {
+   "loss": 0.001932818442583084,
+   "completions/mean_length": 20.5,
+   "completions/clipped_ratio": 0.0,
+   "reward": 1.1875,
+   "reward_std": 0.44102156162261963,
+   "kl": 0.049447210505604744,
+   "entropy": 0.05043627507984638,
+   "step": 82
+  },
+  {
+   "loss": 0.003238346893340349,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.08095867931842804,
+   "entropy": 0.011307517066597939,
+   "step": 83
+  },
+  {
+   "loss": 0.003991424571722746,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.75,
+   "reward_std": 0.4647580087184906,
+   "kl": 0.09978561848402023,
+   "entropy": 0.0152775002643466,
+   "step": 84
+  },
+  {
+   "loss": 0.004538437817245722,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.75,
+   "reward_std": 0.5680375695228577,
+   "kl": 0.11328061670064926,
+   "entropy": 0.040115516632795334,
+   "step": 85
+  },
+  {
+   "loss": 0.0032926101703196764,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8500000238418579,
+   "reward_std": 0.5680375695228577,
+   "kl": 0.08231525309383869,
+   "entropy": 0.01166364923119545,
+   "step": 86
+  },
+  {
+   "loss": 0.005279019474983215,
+   "completions/mean_length": 20.5,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.6062500476837158,
+   "reward_std": 0.5039428472518921,
+   "kl": 0.13316551595926285,
+   "entropy": 0.09832161292433739,
+   "step": 87
+  },
+  {
+   "loss": 0.001036863075569272,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.800000011920929,
+   "reward_std": 0.6196773648262024,
+   "kl": 0.025921576656401157,
+   "entropy": 0.00820118561387062,
+   "step": 88
+  },
+  {
+   "loss": 0.00377476355060935,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.09436909109354019,
+   "entropy": 0.017404459416866302,
+   "step": 89
+  },
+  {
+   "loss": 0.001984185539186001,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.0496046356856823,
+   "entropy": 0.00861759390681982,
+   "step": 90
+  },
+  {
+   "loss": 0.007194899022579193,
+   "completions/mean_length": 20.375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.2756809592247009,
+   "kl": 0.17743004485964775,
+   "entropy": 0.08799517527222633,
+   "step": 91
+  },
+  {
+   "loss": 0.010106328874826431,
+   "completions/mean_length": 19.375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.5562500357627869,
+   "reward_std": 0.5059232711791992,
+   "kl": 0.15026838332414627,
+   "entropy": 0.11447585746645927,
+   "step": 92
+  },
+  {
+   "loss": 0.0035121957771480083,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.25,
+   "reward_std": 0.05163978412747383,
+   "kl": 0.0878048948943615,
+   "entropy": 0.012443727813661098,
+   "step": 93
+  },
+  {
+   "loss": 0.0016129717696458101,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.040324294939637184,
+   "entropy": 0.010314003564417362,
+   "step": 94
+  },
+  {
+   "loss": 0.0026962608098983765,
+   "completions/mean_length": 20.625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8500000238418579,
+   "reward_std": 0.6099180579185486,
+   "kl": 0.06593150831758976,
+   "entropy": 0.056176288053393364,
+   "step": 95
+  },
+  {
+   "loss": 0.002887725830078125,
+   "completions/mean_length": 20.3125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.42500001192092896,
+   "reward_std": 0.382099449634552,
+   "kl": 0.07120035961270332,
+   "entropy": 0.06406166777014732,
+   "step": 96
+  },
+  {
+   "loss": 0.0002635876298882067,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8500000238418579,
+   "reward_std": 0.5680375695228577,
+   "kl": 0.006589690688997507,
+   "entropy": 0.009605761617422104,
+   "step": 97
+  },
+  {
+   "loss": 0.00032286031637340784,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8500000238418579,
+   "reward_std": 0.5680375695228577,
+   "kl": 0.008071508724242449,
+   "entropy": 0.008258857298642397,
+   "step": 98
+  },
+  {
+   "loss": 0.0071921199560165405,
+   "completions/mean_length": 20.5,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.2187500149011612,
+   "reward_std": 0.2926174998283386,
+   "kl": 0.1785430684685707,
+   "entropy": 0.06743514537811279,
+   "step": 99
+  },
+  {
+   "loss": 0.0030589569360017776,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 1.3499999046325684,
+   "reward_std": 0.05163979530334473,
+   "kl": 0.076473917812109,
+   "entropy": 0.012559786904603243,
+   "step": 100
+  },
+  {
+   "loss": 0.003166759153828025,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.07916897907853127,
+   "entropy": 0.017566929571330547,
+   "step": 101
+  },
+  {
+   "loss": 0.0024168193340301514,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.2875000238418579,
+   "reward_std": 0.05000000819563866,
+   "kl": 0.060422010719776154,
+   "entropy": 0.008991125039756298,
+   "step": 102
+  },
+  {
+   "loss": 0.004020113963633776,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.1005028486251831,
+   "entropy": 0.021470125764608383,
+   "step": 103
+  },
+  {
+   "loss": 0.0032908692955970764,
+   "completions/mean_length": 20.1875,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.19374999403953552,
+   "reward_std": 0.02500000037252903,
+   "kl": 0.08181587979197502,
+   "entropy": 0.07768169417977333,
+   "step": 104
+  },
+  {
+   "loss": 0.009902827441692352,
+   "completions/mean_length": 20.4375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.7250000238418579,
+   "reward_std": 0.6027714014053345,
+   "kl": 0.24648620188236237,
+   "entropy": 0.05413359776139259,
+   "step": 105
+  },
+  {
+   "loss": 0.0033455342054367065,
+   "completions/mean_length": 20.25,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.28125,
+   "reward_std": 0.27378520369529724,
+   "kl": 0.08314673230051994,
+   "entropy": 0.0690532885491848,
+   "step": 106
+  },
+  {
+   "loss": 0.002829061821103096,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.0707265492528677,
+   "entropy": 0.016640666872262955,
+   "step": 107
+  },
+  {
+   "loss": 0.007309138774871826,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.3062500059604645,
+   "reward_std": 0.21746648848056793,
+   "kl": 0.18272874504327774,
+   "entropy": 0.01683545485138893,
+   "step": 108
+  },
+  {
+   "loss": 0.003222726285457611,
+   "completions/mean_length": 20.625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8375000357627869,
+   "reward_std": 0.5690635442733765,
+   "kl": 0.07931291125714779,
+   "entropy": 0.06996055692434311,
+   "step": 109
+  },
+  {
+   "loss": 0.00382252037525177,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.29375001788139343,
+   "reward_std": 0.02500000409781933,
+   "kl": 0.09555848315358162,
+   "entropy": 0.010290561709553003,
+   "step": 110
+  },
+  {
+   "loss": 0.007203282788395882,
+   "completions/mean_length": 20.75,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.856249988079071,
+   "reward_std": 0.5098611116409302,
+   "kl": 0.18116550147533417,
+   "entropy": 0.08740663900971413,
+   "step": 111
+  },
+  {
+   "loss": 0.0028643885161727667,
+   "completions/mean_length": 20.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.07144822552800179,
+   "entropy": 0.031854718923568726,
+   "step": 112
+  },
+  {
+   "loss": 0.004606309346854687,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.11515773460268974,
+   "entropy": 0.0620273370295763,
+   "step": 113
+  },
+  {
+   "loss": 0.004290842451155186,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 1.2000000476837158,
+   "reward_std": 0.0,
+   "kl": 0.10727106407284737,
+   "entropy": 0.014485129620879889,
+   "step": 114
+  },
+  {
+   "loss": 0.004948193207383156,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8500000238418579,
+   "reward_std": 0.5680375695228577,
+   "kl": 0.1255013756453991,
+   "entropy": 0.02148861065506935,
+   "step": 115
+  },
+  {
+   "loss": 0.008570507168769836,
+   "completions/mean_length": 20.4375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.5875000357627869,
+   "reward_std": 0.4674398601055145,
+   "kl": 0.21265511214733124,
+   "entropy": 0.04279666393995285,
+   "step": 116
+  },
+  {
+   "loss": 0.0003215099568478763,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.7999999523162842,
+   "reward_std": 0.5163977742195129,
+   "kl": 0.0080377496778965,
+   "entropy": 0.006941241445019841,
+   "step": 117
+  },
+  {
+   "loss": 0.0017677485011518002,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.7000000476837158,
+   "reward_std": 0.5163978338241577,
+   "kl": 0.04408896528184414,
+   "entropy": 0.016637889202684164,
+   "step": 118
+  },
+  {
+   "loss": 0.0016688653267920017,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8500000238418579,
+   "reward_std": 0.5680375695228577,
+   "kl": 0.041721632704138756,
+   "entropy": 0.014379145111888647,
+   "step": 119
+  },
+  {
+   "loss": 0.0007030523265711963,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.017576307989656925,
+   "entropy": 0.008083413355052471,
+   "step": 120
+  },
+  {
+   "loss": 0.009000703692436218,
+   "completions/mean_length": 20.5,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.6812499761581421,
+   "reward_std": 0.47359445691108704,
+   "kl": 0.22350920736789703,
+   "entropy": 0.02702335361391306,
+   "step": 121
+  },
+  {
+   "loss": 0.0014000105438753963,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8500000238418579,
+   "reward_std": 0.5680375695228577,
+   "kl": 0.0350002646446228,
+   "entropy": 0.008847938850522041,
+   "step": 122
+  },
+  {
+   "loss": 0.0015544891357421875,
+   "completions/mean_length": 20.25,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.43125003576278687,
+   "reward_std": 0.3789789080619812,
+   "kl": 0.038922879844903946,
+   "entropy": 0.04437033087015152,
+   "step": 123
+  },
+  {
+   "loss": 0.03479102626442909,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 1.2999999523162842,
+   "reward_std": 0.10327951610088348,
+   "kl": 0.8697757832705975,
+   "entropy": 0.013383298180997372,
+   "step": 124
+  },
+  {
+   "loss": 0.001856774091720581,
+   "completions/mean_length": 20.4375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8062499761581421,
+   "reward_std": 0.6016297340393066,
+   "kl": 0.04648500680923462,
+   "entropy": 0.10898932442069054,
+   "step": 125
+  },
+  {
+   "loss": 0.004888556897640228,
+   "completions/mean_length": 19.9375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.3499999940395355,
+   "reward_std": 0.2280350923538208,
+   "kl": 0.12245843559503555,
+   "entropy": 0.045987337827682495,
+   "step": 126
+  },
+  {
+   "loss": 0.000655423616990447,
+   "completions/mean_length": 20.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.20000000298023224,
+   "reward_std": 0.0,
+   "kl": 0.016326918732374907,
+   "entropy": 0.034580666571855545,
+   "step": 127
+  },
+  {
+   "loss": 0.005091384053230286,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 1.2374999523162842,
+   "reward_std": 0.061913877725601196,
+   "kl": 0.12728212028741837,
+   "entropy": 0.02234819997102022,
+   "step": 128
+  },
+  {
+   "loss": 0.003021650016307831,
+   "completions/mean_length": 20.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.36250001192092896,
+   "reward_std": 0.2499999850988388,
+   "kl": 0.07627737894654274,
+   "entropy": 0.0387042798101902,
+   "step": 129
+  },
+  {
+   "loss": 0.002018952276557684,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.25,
+   "reward_std": 0.05163978412747383,
+   "kl": 0.050473807379603386,
+   "entropy": 0.02096346253529191,
+   "step": 130
+  },
+  {
+   "loss": 0.004538371227681637,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.20000000298023224,
+   "reward_std": 0.0,
+   "kl": 0.1134592816233635,
+   "entropy": 0.015077762305736542,
+   "step": 131
+  },
+  {
+   "loss": 0.0005835779593326151,
+   "completions/mean_length": 20.25,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.01458044140599668,
+   "entropy": 0.034394280053675175,
+   "step": 132
+  },
+  {
+   "loss": 0.0018485639011487365,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.04621409624814987,
+   "entropy": 0.010990326292812824,
+   "step": 133
+  },
+  {
+   "loss": 0.0009635701426304877,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8500000238418579,
+   "reward_std": 0.5680375695228577,
+   "kl": 0.024089254438877106,
+   "entropy": 0.015222923830151558,
+   "step": 134
+  },
+  {
+   "loss": 0.004366762936115265,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 1.2812498807907104,
+   "reward_std": 0.2926174998283386,
+   "kl": 0.11157693713903427,
+   "entropy": 0.03259427659213543,
+   "step": 135
+  },
+  {
+   "loss": 0.0006228885613381863,
+   "completions/mean_length": 20.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.25,
+   "reward_std": 0.05163978412747383,
+   "kl": 0.015627555083483458,
+   "entropy": 0.033098784275352955,
+   "step": 136
+  },
+  {
+   "loss": 0.0019940435886383057,
+   "completions/mean_length": 20.5,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.9249999523162842,
+   "reward_std": 0.5848076939582825,
+   "kl": 0.050504811108112335,
+   "entropy": 0.031486441381275654,
+   "step": 137
+  },
+  {
+   "loss": 0.006823144853115082,
+   "completions/mean_length": 20.5625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.7562500238418579,
+   "reward_std": 0.4732423722743988,
+   "kl": 0.17088238894939423,
+   "entropy": 0.06758460961282253,
+   "step": 138
+  },
+  {
+   "loss": 0.0022171554155647755,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.25,
+   "reward_std": 0.05163978412747383,
+   "kl": 0.05542888678610325,
+   "entropy": 0.01185043528676033,
+   "step": 139
+  },
+  {
+   "loss": 0.006279506720602512,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.15698768198490143,
+   "entropy": 0.01740488689392805,
+   "step": 140
+  },
+  {
+   "loss": 0.001217447454109788,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.25,
+   "reward_std": 0.05163978412747383,
+   "kl": 0.030436184257268906,
+   "entropy": 0.008203440345823765,
+   "step": 141
+  },
+  {
+   "loss": 0.003100290894508362,
+   "completions/mean_length": 20.125,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.3062500059604645,
+   "reward_std": 0.2434988170862198,
+   "kl": 0.07806913182139397,
+   "entropy": 0.0689941756427288,
+   "step": 142
+  },
+  {
+   "loss": 0.004494360648095608,
+   "completions/mean_length": 20.0625,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.75,
+   "reward_std": 0.4647580087184906,
+   "kl": 0.11238858476281166,
+   "entropy": 0.038738738745450974,
+   "step": 143
+  },
+  {
+   "loss": 0.0013449068646878004,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.75,
+   "reward_std": 0.4647580087184906,
+   "kl": 0.03362267464399338,
+   "entropy": 0.008680601138621569,
+   "step": 144
+  },
+  {
+   "loss": 0.0028566643595695496,
+   "completions/mean_length": 20.25,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8375000357627869,
+   "reward_std": 0.5572252869606018,
+   "kl": 0.06881051510572433,
+   "entropy": 0.05457383394241333,
+   "step": 145
+  },
+  {
+   "loss": 0.0007749933865852654,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8500000238418579,
+   "reward_std": 0.5680375695228577,
+   "kl": 0.01937483437359333,
+   "entropy": 0.007057448383420706,
+   "step": 146
+  },
+  {
+   "loss": 0.0027104925829917192,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.8500000238418579,
+   "reward_std": 0.5680375695228577,
+   "kl": 0.06776232272386551,
+   "entropy": 0.013879960868507624,
+   "step": 147
+  },
+  {
+   "loss": 0.0016999132931232452,
+   "completions/mean_length": 20.4375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.65625,
+   "reward_std": 0.5955039858818054,
+   "kl": 0.04253287799656391,
+   "entropy": 0.04153082333505154,
+   "step": 148
+  },
+  {
+   "loss": 0.0013103685341775417,
+   "completions/mean_length": 20.0,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.30000001192092896,
+   "reward_std": 0.0,
+   "kl": 0.032759214751422405,
+   "entropy": 0.020138016901910305,
+   "step": 149
+  },
+  {
+   "loss": 0.0020590797066688538,
+   "completions/mean_length": 20.9375,
+   "completions/clipped_ratio": 0.0,
+   "reward": 0.26875001192092896,
+   "reward_std": 0.27741366624832153,
+   "kl": 0.051203787326812744,
+   "entropy": 0.07579835131764412,
+   "step": 150
+  }
+ ]
+}
