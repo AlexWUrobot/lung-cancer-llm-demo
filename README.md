@@ -9,7 +9,7 @@ Every number below was produced by the scripts in this repo on one RTX 5070 (12 
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph Data
     PM[PubMed E-utilities<br/>~500 abstracts] --> CORP[(corpus)]
     CT[ClinicalTrials.gov API v2<br/>~200 trials] --> CORP
@@ -80,6 +80,202 @@ The Makefile runs everything as `env -u PYTHONPATH uv run ...` (the development 
 | Reward-hacking checks | `scripts/eval_rlhf.py` | RM vs an independent rubric, length, disclaimer spam, diversity, adversarial probes |
 
 **RLHF/RLVR vs PPO/GRPO.** *RLHF* and *RLVR* name the **source of the reward**: preferences (normally human; here a rule-synthesized stand-in) learned into a reward model, versus a **verifiable** program check. *PPO* and *GRPO* are **optimization algorithms**: PPO estimates advantages with a learned value model (critic); GRPO drops the critic and normalizes rewards within a group of samples for the same prompt. The pairing used here (RLHF+PPO, RLVR+GRPO) is common but not required: GRPO can optimize a reward model, and PPO can optimize a verifier.
+
+## How each method works
+
+One diagram per method, in pipeline order. Parameters are the ones in `configs/default.yaml`.
+
+### 1. Dense retrieval: embeddings + FAISS
+
+Each document becomes one vector; a question becomes a vector the same way; the nearest vectors are the most similar texts, even when they share no words.
+
+```mermaid
+flowchart LR
+  subgraph offline["Offline, once: make index"]
+    D["~700 abstracts and trials"] --> E1["bge-small encoder"] --> V["384-d vectors, normalized"] --> F[("FAISS IndexFlatIP")]
+  end
+  subgraph online["Per question"]
+    Q["question"] --> P["add bge query prefix"] --> E2["bge-small encoder"] --> QV["query vector"]
+  end
+  QV -- "inner product = cosine" --> F
+  F --> R["top-50 most similar docs"]
+```
+
+### 2. BM25 + dense hybrid, fused with RRF
+
+BM25 is good at exact terms ("osimertinib", "NCT01234567"), dense retrieval at paraphrases ("drug that targets EGFR"). Reciprocal Rank Fusion combines the two **rankings** (not the scores, which are on different scales): each document gets `sum of 1 / (60 + rank)` over the lists it appears in.
+
+```mermaid
+flowchart LR
+  Q["question"] --> B["BM25<br/>keyword match"]
+  Q --> DN["dense<br/>meaning match"]
+  B --> L1["ranking 1<br/>A, B, C, ..."]
+  DN --> L2["ranking 2<br/>C, A, D, ..."]
+  L1 --> RRF["RRF: score = sum of 1/(60 + rank)"]
+  L2 --> RRF
+  RRF --> OUT["fused top-50<br/>A, C, B, D, ..."]
+```
+
+| doc | BM25 rank | dense rank | RRF score | fused rank |
+|---|---|---|---|---|
+| A | 1 | 2 | 1/61 + 1/62 = 0.0325 | 1 |
+| C | 3 | 1 | 1/63 + 1/61 = 0.0323 | 2 |
+| B | 2 | (not in list) | 1/62 = 0.0161 | 3 |
+| D | (not in list) | 3 | 1/63 = 0.0159 | 4 |
+
+A document that both retrievers like beats one that only a single retriever ranks first.
+
+### 3. Cross-encoder rerank: top-50 to top-5
+
+The retrievers above encode question and document **separately** (fast, can be pre-computed). A cross-encoder reads them **together**, so it can see whether the passage actually answers the question; it is too slow for 700 documents, so it only re-scores the 50 candidates.
+
+```mermaid
+flowchart TB
+  subgraph bi["Bi-encoder: retrieval, all docs"]
+    q1["question"] --> e1["encoder"] --> v1["vector"]
+    d1["document"] --> e2["encoder"] --> v2["vector"]
+    v1 --> s1(("similarity"))
+    v2 --> s1
+  end
+  subgraph cross["Cross-encoder: rerank, 50 candidates"]
+    pair["question + document, one input"] --> ce["bge-reranker-base"] --> s2(("relevance 0 to 1"))
+  end
+  bi -- "top-50" --> cross
+  cross -- "top-5 passages" --> gen["generator"]
+```
+
+### 4. Cited answer with abstention
+
+Two chances to say "I don't know": a score gate before the LLM, and the LLM itself when the passages do not contain the answer.
+
+```mermaid
+flowchart LR
+  Q["question"] --> RET["hybrid retrieve + rerank"] --> G{"best rerank score<br/>at least 0.5?"}
+  G -- "no" --> A1["INSUFFICIENT_EVIDENCE"]
+  G -- "yes" --> LLM["Qwen2.5-1.5B<br/>5 passages + rules:<br/>cite PMID/NCT for every claim"]
+  LLM --> C{"answer supported?"}
+  C -- "no" --> A1
+  C -- "yes" --> A2["answer with citations"]
+  A2 --> EV["evaluation: are the cited IDs in the retrieved set?<br/>does each sentence follow from them? (NLI)"]
+```
+
+### 5. LoRA fine-tuning (SFT)
+
+Instead of updating a weight matrix W, LoRA freezes W and learns a small low-rank update `B x A` beside it. Only about 1% of the parameters train, so it fits on a consumer GPU and the result is a small adapter file.
+
+```mermaid
+flowchart LR
+  X["input x"] --> W["W, frozen<br/>pretrained weights, bf16"]
+  X --> A["A: d to r=16<br/>trainable"] --> Bm["B: r=16 to d<br/>trainable"] --> S["scale alpha/r = 2"]
+  W --> SUM(("+"))
+  S --> SUM
+  SUM --> Y["output"]
+```
+
+Training data for task 2 is (report, gold JSON) pairs. The loss is computed **only on the JSON** the model must write, not on the report it reads:
+
+```mermaid
+flowchart LR
+  R["synthetic report<br/>(prompt: no loss)"] --> M["model + LoRA"] --> J["gold JSON + end token<br/>(completion: loss here)"]
+```
+
+### 6. QLoRA
+
+Same LoRA adapter, same data. The frozen W is stored in **4-bit NF4** and dequantized on the fly for each layer, which cuts training memory; the adapter itself trains in higher precision.
+
+```mermaid
+flowchart LR
+  X["input x"] --> W4["W, frozen<br/>4-bit NF4 storage"] --> DQ["dequantize<br/>to bf16 per layer"] --> SUM(("+"))
+  X --> AB["LoRA A, B<br/>higher precision, trainable"] --> SUM
+  SUM --> Y["output"]
+```
+
+| | LoRA | QLoRA |
+|---|---|---|
+| base weights in memory | bf16, 2 bytes/param | NF4, ~0.5 byte/param |
+| trainable part | same adapter | same adapter |
+| trade-off | faster | less memory, slower (dequantization) |
+
+### 7. RLHF: preferences, reward model, PPO
+
+RLHF turns "which answer is better" judgements into a reward the model can be optimized against. **In this repo the judgements come from a rule rubric, not from people.**
+
+```mermaid
+flowchart LR
+  A["60 questions x 6 sampled answers<br/>neutral / careful / overconfident"] --> B["rule rubric<br/>ranks them"]
+  B --> C["chosen vs rejected<br/>pairs"] --> D["reward model<br/>learns the ranking"] --> E["PPO<br/>optimizes the policy"]
+```
+
+One PPO update, repeated 100 times:
+
+```mermaid
+flowchart LR
+  Pol["policy + LoRA"] -- "1. write an answer" --> Ans["answer"]
+  Ans -- "2. score" --> RM["reward model"]
+  Ans --> Ref["reference model<br/>= policy with adapter off"]
+  Ans --> Val["value model (critic)<br/>predicts the reward"]
+  RM --> Adv["3. advantage =<br/>reward - KL penalty - predicted value"]
+  Ref -- "KL: how far the policy drifted" --> Adv
+  Val --> Adv
+  Adv -- "4. clipped update" --> Pol
+```
+
+The failure mode to watch is **reward hacking**: the policy finds what the reward model *rewards*, which is not always what was *meant*. The results section shows that happening here, and how the checks caught it.
+
+### 8. RLVR with GRPO
+
+When correctness can be checked by a program, no reward model is needed: the reward is computed. GRPO samples a **group** of answers per prompt and rewards each answer for being better than its group's average, so it needs no value model.
+
+```mermaid
+flowchart LR
+  R["report"] --> P["policy"]
+  P --> G1["answer 1"]
+  P --> G2["answer 2"]
+  P --> G3["..."]
+  P --> G8["answer 8"]
+  G1 --> V["verifier: rule program<br/>+ AJCC table"]
+  G2 --> V
+  G3 --> V
+  G8 --> V
+  V --> N["normalize within the group<br/>advantage = (r - mean) / std"]
+  N -- "raise probability of above-average answers<br/>KL penalty beta = 0.04" --> P
+```
+
+Reward per answer (`src/rlvr/staging_task.py`), maximum 1.5:
+
+| component | reward |
+|---|---|
+| final stage correct | +1.0 |
+| T, N, M each correct | +0.1 each |
+| format: `<reasoning>` block and four answer lines | +0.1 |
+| consistent: stated stage matches the AJCC table for the stated T/N/M | +0.1 |
+
+If every answer in a group gets the same reward, every advantage is 0 and nothing is learned. That is why GRPO from the base model never learned the format (no sample ever had it) and why an **SFT cold start** comes first:
+
+```mermaid
+flowchart LR
+  B["base model"] --> S["SFT on 500 reports<br/>with program-written reasoning"] --> SG["GRPO, 150 steps<br/>verifier reward"] --> E["evaluate on unseen templates"]
+  RULE["rule program"] -. "writes the reasoning traces<br/>and checks the answers" .-> S
+  RULE -.-> SG
+```
+
+### 9. Which feedback, which algorithm
+
+```mermaid
+flowchart LR
+  subgraph feedback["Where the reward comes from"]
+    H["RLHF<br/>learned from preferences"]
+    VR["RLVR<br/>computed by a program"]
+  end
+  subgraph algo["How the policy is updated"]
+    PPO["PPO<br/>value model + clipping"]
+    GRPO["GRPO<br/>group-relative, no value model"]
+  end
+  H -- "this repo" --> PPO
+  VR -- "this repo" --> GRPO
+  H -. "also possible" .-> GRPO
+  VR -. "also possible" .-> PPO
+```
 
 ## Results
 
