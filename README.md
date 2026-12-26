@@ -247,7 +247,7 @@ Sources: `results/reward_model.json`, `results/ppo_train.json`, `results/rlhf_ev
 
 | item | license / terms |
 |---|---|
-| Code in this repo | no license file yet (all rights reserved by default) |
+| Code, synthetic data generator and self-written test data in this repo | MIT ([LICENSE](LICENSE)); third-party data and models keep their own terms (rows below) |
 | PubMed abstracts | copyright of the publishers; not redistributed (IDs only); accessed via NCBI E-utilities under NCBI's usage policy |
 | ClinicalTrials.gov records | U.S. National Library of Medicine; IDs only committed; accessed via API v2 |
 | Staging table | own transcription of the AJCC 8th edition TNM grid as published in open-access papers: Goldstraw et al. 2016 (PMID 26762738); Ye & Zhao 2016 (PMID 27335292, PMC6015190, CC BY 3.0); PMID 33506088 (PMC7798301, CC BY 4.0); Eberhardt et al. 2015 (PMID 26536193); Asamura et al. 2016 (PMID 26709477). 9th edition: Rami-Porta et al. 2024 (PMID 38447919). No NCCN or AJCC manual text is included |
