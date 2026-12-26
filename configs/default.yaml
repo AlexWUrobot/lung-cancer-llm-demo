@@ -72,7 +72,9 @@ rlhf:
   candidates_per_style: 2
   min_margin: 1.0
   rm: {epochs: 2, per_device_batch: 8, lr: 1.0e-5, max_length: 512}
-  ppo_full:  {total_episodes: 3000, per_device_batch: 8, grad_accum: 2, num_ppo_epochs: 2, num_mini_batches: 1,
+  # ppo_full sized for a 12 GB GPU: micro-batch 4 at 200 tokens OOMs (policy+ref-via-adapter, RM, fully-trained value model);
+  # micro-batch 2 peaks ~10.2 GB. 1600 episodes = 100 PPO updates of 16 (~70 min on an RTX 5070).
+  ppo_full:  {total_episodes: 1600, per_device_batch: 2, grad_accum: 8, num_ppo_epochs: 2, num_mini_batches: 1,
               response_length: 200, lr: 1.0e-5, kl_coef: 0.05, temperature: 0.7, missing_eos_penalty: 1.0}
   ppo_smoke: {total_episodes: 16, per_device_batch: 4, grad_accum: 1, num_ppo_epochs: 1, num_mini_batches: 1,
               response_length: 32, lr: 1.0e-5, kl_coef: 0.05, temperature: 0.7, missing_eos_penalty: 1.0}

@@ -3,7 +3,7 @@
 PY := env -u PYTHONPATH uv run python
 PYTEST := env -u PYTHONPATH uv run --group dev pytest
 
-.PHONY: train-sft eval-extraction train-grpo eval-staging setup data data-from-ids synth staging-doc test lint smoke index eval eval-retrieval eval-rag app
+.PHONY: train-sft eval-extraction train-grpo eval-staging rlhf results setup data data-from-ids synth staging-doc test lint smoke index eval eval-retrieval eval-rag app
 
 setup:            ## create .venv with pinned deps (add GPU extras: make setup GPU=1)
 	uv sync --group dev $(if $(GPU),--extra gpu,)
@@ -39,6 +39,10 @@ smoke:            ## tiny end-to-end checks (stages are added as they are implem
 	$(PY) -m scripts.train_staging_sft --smoke
 	$(PY) -m scripts.train_grpo --smoke --init-model outputs/staging_sft_smoke/merged --tag sft_grpo
 	$(PY) -m scripts.eval_staging --smoke
+	$(PY) -m scripts.make_preferences --smoke
+	$(PY) -m scripts.train_reward --smoke
+	$(PY) -m scripts.train_ppo --smoke
+	$(PY) -m scripts.eval_rlhf --smoke
 
 index:            ## build FAISS dense index over the downloaded corpus
 	$(PY) -m scripts.build_index
@@ -64,7 +68,16 @@ train-grpo:       ## RLVR: GRPO from base, SFT cold start, then GRPO on the SFT 
 eval-staging:
 	$(PY) -m scripts.eval_staging --full
 
+rlhf:             ## rule-synthesized preferences -> reward model -> PPO -> before/after + hacking checks
+	$(PY) -m scripts.make_preferences --full
+	$(PY) -m scripts.train_reward --full
+	PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $(PY) -m scripts.train_ppo --full
+	$(PY) -m scripts.eval_rlhf --full
+
+results:          ## re-render the README results section from results/*.json
+	$(PY) -m scripts.render_results
+
 eval: eval-retrieval eval-rag eval-extraction eval-staging
 
-app:
-	@echo "'$@' is implemented in a later stage"; exit 1
+app:              ## Gradio UI with three tabs (RAG / extraction / staging)
+	$(PY) app.py

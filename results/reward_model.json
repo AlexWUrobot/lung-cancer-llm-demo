@@ -1,0 +1,28 @@
+{
+ "backbone": "Qwen/Qwen2.5-0.5B-Instruct",
+ "smoke": false,
+ "n_train_pairs": 113,
+ "train_seconds": 14.1,
+ "heldout_before_training": {
+  "n_pairs": 64,
+  "rm_accuracy": 0.2656,
+  "length_baseline_chosen_is_longer": 0.1719,
+  "mean_margin": -0.6279,
+  "length_baseline_chosen_is_shorter": 0.8281
+ },
+ "heldout_after_training": {
+  "n_pairs": 64,
+  "rm_accuracy": 0.9062,
+  "length_baseline_chosen_is_longer": 0.1719,
+  "mean_margin": 17.0384,
+  "length_baseline_chosen_is_shorter": 0.8281
+ },
+ "train_after_training": {
+  "n_pairs": 113,
+  "rm_accuracy": 0.9823,
+  "length_baseline_chosen_is_longer": 0.1239,
+  "mean_margin": 22.7707,
+  "length_baseline_chosen_is_shorter": 0.8761
+ },
+ "note": "Preferences are rule-synthesized, not clinician judgements."
+}

@@ -23,4 +23,4 @@ data/raw/
 data/index*/
 data/synthetic*/
 logs/
-data/rlhf/
+data/rlhf*/

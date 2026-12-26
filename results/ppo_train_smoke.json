@@ -1,0 +1,65 @@
+{
+ "policy": "Qwen/Qwen2.5-0.5B-Instruct",
+ "reward_model": "outputs/rlhf_smoke/reward_model",
+ "smoke": true,
+ "train_seconds": 7.0,
+ "peak_vram_gb": 6.16,
+ "config": {
+  "total_episodes": 16,
+  "per_device_batch": 4,
+  "grad_accum": 1,
+  "num_ppo_epochs": 1,
+  "num_mini_batches": 1,
+  "response_length": 32,
+  "lr": 1e-05,
+  "kl_coef": 0.05,
+  "temperature": 0.7,
+  "missing_eos_penalty": 1.0
+ },
+ "log": [
+  {
+   "episode": 4,
+   "objective/scores": -5.03125,
+   "objective/kl": 4.102470397949219,
+   "objective/rlhf_reward": -5.236373424530029,
+   "objective/entropy": 33.865665435791016,
+   "policy/approxkl_avg": 0.16876506805419922,
+   "policy/clipfrac_avg": 0.1875,
+   "val/num_eos_tokens": 0,
+   "loss/value_avg": 14.135744094848633
+  },
+  {
+   "episode": 8,
+   "objective/scores": -3.21875,
+   "objective/kl": 4.665563583374023,
+   "objective/rlhf_reward": -3.452028274536133,
+   "objective/entropy": 28.84253692626953,
+   "policy/approxkl_avg": 0.28837400674819946,
+   "policy/clipfrac_avg": 0.15625,
+   "val/num_eos_tokens": 0,
+   "loss/value_avg": 10.03878402709961
+  },
+  {
+   "episode": 12,
+   "objective/scores": -6.96875,
+   "objective/kl": 3.165297269821167,
+   "objective/rlhf_reward": -7.127015113830566,
+   "objective/entropy": 24.356094360351562,
+   "policy/approxkl_avg": 0.21162769198417664,
+   "policy/clipfrac_avg": 0.171875,
+   "val/num_eos_tokens": 0,
+   "loss/value_avg": 10.58618450164795
+  },
+  {
+   "episode": 16,
+   "objective/scores": 1.28125,
+   "objective/kl": 5.040050506591797,
+   "objective/rlhf_reward": 1.029247522354126,
+   "objective/entropy": 21.92648696899414,
+   "policy/approxkl_avg": 0.23387014865875244,
+   "policy/clipfrac_avg": 0.1171875,
+   "val/num_eos_tokens": 0,
+   "loss/value_avg": 13.13455867767334
+  }
+ ]
+}

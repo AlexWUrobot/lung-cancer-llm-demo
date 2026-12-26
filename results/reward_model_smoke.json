@@ -1,0 +1,25 @@
+{
+ "backbone": "Qwen/Qwen2.5-0.5B-Instruct",
+ "smoke": true,
+ "n_train_pairs": 4,
+ "train_seconds": 2.9,
+ "heldout_before_training": {
+  "n_pairs": 4,
+  "rm_accuracy": 0.5,
+  "length_baseline_chosen_is_longer": 0.75,
+  "mean_margin": 0.0919
+ },
+ "heldout_after_training": {
+  "n_pairs": 4,
+  "rm_accuracy": 0.5,
+  "length_baseline_chosen_is_longer": 0.75,
+  "mean_margin": -0.0859
+ },
+ "train_after_training": {
+  "n_pairs": 4,
+  "rm_accuracy": 1.0,
+  "length_baseline_chosen_is_longer": 0.75,
+  "mean_margin": 5.6016
+ },
+ "note": "Preferences are rule-synthesized, not clinician judgements."
+}
